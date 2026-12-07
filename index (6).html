@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Дурак онлайн</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+:root{--back-a:#6c5ce7;--back-b:#4130a8;--felt-a:#13774b;--felt-b:#06301f;--top:var(--tg-content-safe-area-inset-top,0px)}
+html,body{margin:0;height:100%;overflow:hidden;background:#050a1c;color:#fff;font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.4;cursor:default}
+#app{height:100vh;height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden;padding-top:var(--top);background:radial-gradient(90% 45% at 50% 0,#2b2540,#050a1c 70%)}
+.scroll{flex:1;overflow-y:auto;padding:12px 14px 24px}
+.nav{display:flex;background:#08133a;border-top:1px solid #1d3a8a;border-radius:20px 20px 0 0;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.nav button{flex:1;font-size:11px;font-weight:700;color:#5b8cff;position:relative}
+.nav button span{display:block;font-size:22px;filter:grayscale(.4)}
+.nav button.on{color:#fff}.nav button.on span{filter:none;transform:translateY(-2px) scale(1.15)}
+.dot::after{content:'';position:absolute;top:0;right:22%;width:10px;height:10px;border-radius:50%;background:#ff3b4e}
+.hero{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;text-align:center;gap:6px;margin-bottom:12px}
+.hero b{display:block;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.ava{position:relative;width:56px;height:56px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:28px;font-weight:800;background:linear-gradient(145deg,#2d4bb0,#101e55);flex:none}
+.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ava.big{width:96px;height:96px;font-size:50px}
+.ring{--p:0;width:64px;height:64px;padding:4px;margin:0 auto;border-radius:50%;background:#ffffff1c}
+.ring.run{background:conic-gradient(var(--c,#2ee56b) calc(var(--p)*1%),#ffffff1c 0);box-shadow:0 0 16px var(--c,#2ee56b)}
+.ring .ava{width:56px;height:56px}
+.ring.prog{width:70px;height:70px;background:conic-gradient(#ffd23f calc(var(--p)*1%),#17306e 0)}
+.ring.prog .ava{width:62px;height:62px;background:radial-gradient(#e0405a,#7e1228)}
+.chipicon{width:62px;height:62px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;border:7px dashed #fff;background:#9d1830;box-shadow:0 0 0 3px #9d1830;position:relative}
+.coin{display:inline-block;width:.9em;height:.9em;border-radius:50%;border:2px dashed #fff;background:#c21f3c;vertical-align:-.08em;margin-right:4px}
+.tiles{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.tiles button{flex:1 0 108px;height:66px;border-radius:14px;font-weight:900;font-size:12px;text-transform:uppercase;position:relative;border:1px solid #ffffff30}
+.tiles button span{display:block;font-size:24px}
+.t1{background:linear-gradient(145deg,#1580ff,#07327d)}.t2{background:linear-gradient(145deg,#e0293f,#6d0b18)}.t3{background:linear-gradient(145deg,#17a85b,#07502b)}
+.play{background:linear-gradient(#0a2056,#07153b);border:1px solid #16663f;border-radius:22px;padding:12px;box-shadow:0 0 26px #12c25a33}
+.betrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.betrow button{width:46px;height:40px;border-radius:12px;background:#173a8f;font-size:22px;font-weight:800}
+.bet{font-size:24px;font-weight:900;text-align:center}
+.bet small{display:block;font-size:11px;font-weight:600;opacity:.6}
+.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px}
+.opts button{background:#132e72;border-radius:12px;padding:7px 2px;font-weight:900;font-size:18px}
+.opts small{display:block;font-size:10px;opacity:.6;font-weight:600}
+.go{width:100%;padding:15px;border-radius:16px;font-size:22px;font-weight:900;letter-spacing:2px;background:linear-gradient(#1cf05a,#058a2a);border:2px solid #7dff9e;box-shadow:0 0 22px #17e55266;text-shadow:0 2px 3px #0008}
+.row2{display:flex;gap:8px;margin-top:10px}.row2 button{flex:1;margin:0}
+.privacy{padding:9px 8px;border-radius:12px;background:#0a1a44;color:#39e88a;font-weight:800}
+.code{display:flex;gap:8px;margin:8px 0}
+.field{flex:1;min-width:0;padding:11px;border-radius:12px;background:#0a1a44;border:1px solid #1d3a8a;text-align:center;outline:none;user-select:text}
+.btn{padding:11px 18px;border-radius:12px;font-weight:800;background:linear-gradient(#2c57c9,#173a8f)}
+.btn.gold{background:linear-gradient(#ffb21a,#b96c00)}.btn.green{background:linear-gradient(#1fd65a,#0a7d2e)}.btn.red{background:linear-gradient(#e0405a,#8b1530)}
+.btn.wide{width:100%;margin-top:10px;padding:14px}
+.title{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px;font-weight:900;color:#6ea0ff}
+.tables{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mini{background:#071236;border-radius:18px;padding:8px;text-align:center}
+.mini .felt{border-radius:40%/50%;padding:10px 4px;font-weight:900;font-size:18px;color:#bfffd6;margin:6px 0;border:4px solid #05070f;background:radial-gradient(var(--felt-a),var(--felt-b))}
+.seats{display:flex;justify-content:center;flex-wrap:wrap;gap:4px}
+.seats .ava{width:34px;height:34px;font-size:17px}
+.empty{grid-column:1/-1;text-align:center;opacity:.6;padding:18px}
+.head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#08133a;border-bottom:1px solid #1d3a8a;font-size:20px;font-weight:900;color:#6ea0ff}
+.head button{font-size:22px;width:32px}
+.card-box{background:#0a1740;border:1px solid #17306e;border-radius:18px;padding:14px;margin-bottom:10px}
+.line{display:flex;align-items:center;gap:12px}
+.line .grow{flex:1;min-width:0}
+.line small{display:block;opacity:.65}
+.bar{height:8px;border-radius:4px;background:#ffffff1c;overflow:hidden;margin-top:6px}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#17c964,#7dff9e)}
+.rankicon{font-size:34px;width:46px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{background:#0a1740;border-radius:14px;padding:10px 4px;font-size:12px;color:#9db8ef}
+.stats b{display:block;font-size:22px;color:#fff}
+.faces{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.faces button{font-size:26px;padding:6px 0;border-radius:12px;background:#132e72}
+.faces button.on{outline:3px solid #2ee56b}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.item{background:#0a1740;border-radius:14px;padding:10px 6px;text-align:center;font-size:13px;border:2px solid transparent}
+.item.on{border-color:#2ee56b}
+.sample{height:62px;width:44px;margin:0 auto 6px;border-radius:7px;border:2px solid #fff;background:repeating-linear-gradient(45deg,var(--a) 0 4px,var(--b) 4px 8px)}
+.sample.table{width:100%;border-radius:40%;border:4px solid #05070f;background:radial-gradient(var(--a),var(--b))}
+/* ── игровой стол ── */
+.game{flex:1;min-height:0;display:flex;flex-direction:column;background:radial-gradient(120% 60% at 50% 55%,var(--felt-a),var(--felt-b))}
+.gbar{display:flex;gap:8px;padding:8px 10px;background:#08122c}
+.gbar button{width:44px;border-radius:12px;background:#132e72;font-size:20px}
+.gbar button.flag{background:#5a0f1d}
+.bank{flex:1;display:grid;grid-template-columns:1fr 1fr;text-align:center;font-weight:900;font-size:17px;color:#9db8ef;background:#050d22;border-radius:12px;padding:4px}
+.bank small{display:block;font-size:10px;opacity:.6}
+.foes{display:flex;justify-content:center;gap:4px;padding:8px 4px 4px;background:linear-gradient(#08122c 55%,transparent)}
+.who{position:relative;flex:1;max-width:96px;min-width:0;text-align:center}
+.who .name{display:inline-block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#06102c;border:1px solid #1d3a8a;border-radius:8px;padding:1px 6px;font-size:12px;font-weight:800}
+.who.def .name{border-color:#ff5c77;background:#4a0f1f}.who.att .name{border-color:#ffd35c;background:#4a3708}
+.badge{position:absolute;top:44px;left:calc(50% + 16px);min-width:22px;border-radius:11px;padding:0 5px;background:#000c;font-size:13px;font-weight:900}
+.lvl{position:absolute;top:42px;right:calc(50% + 16px);font-size:18px}
+.bubble{position:absolute;z-index:6;top:4px;left:50%;transform:translateX(-50%);background:#fff;color:#111;border-radius:14px;padding:5px 10px;font-weight:800;white-space:nowrap;box-shadow:0 4px 14px #0008;animation:pop .25s}
+.mebox .bubble{top:-36px;left:auto;right:0;transform:none}
+@keyframes pop{from{scale:.3;opacity:0}}
+.felt-area{position:relative;flex:1;min-height:120px;display:flex;align-items:center;justify-content:center;perspective:900px}
+.mark{position:absolute;font-size:44px;font-weight:900;letter-spacing:8px;color:#0002;pointer-events:none}
+.deck{position:absolute;left:6px;top:50%;margin-top:-52px;width:86px;height:104px}
+.deck .card{position:absolute;top:10px;left:22px;rotate:90deg}
+.deck .back{position:absolute;top:8px;left:0;box-shadow:2px 2px 0 #ddd,4px 4px 0 #bbb,8px 8px 12px #0008}
+.deck b{position:absolute;bottom:-20px;left:30px;font-size:18px}
+.deck .suit{position:absolute;top:30px;left:24px;font-size:36px}
+.discard{position:absolute;right:-26px;top:50%;margin-top:-34px}
+.discard .back{position:absolute;right:0;rotate:12deg}.discard .back+.back{rotate:-9deg;top:8px}
+#table{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:10px 14px;margin-left:44px;width:min(100% - 130px,280px);transform:rotateX(14deg)}
+.pair{position:relative;width:70px;height:98px}
+.pair .card{position:absolute;top:0;left:0}.pair .card+.card{top:16px;left:14px;rotate:9deg}
+.slot{width:62px;height:90px;border-radius:9px;border:3px solid #2ee56b;font-size:30px;color:#fff}
+.card{flex:none;position:relative;width:62px;height:90px;border-radius:8px;background:linear-gradient(165deg,#fff 60%,#e9e9ee);color:#141420;box-shadow:0 4px 10px #0008;overflow:hidden}
+.card.red{color:#d8001d}
+.card b{position:absolute;top:3px;left:5px;text-align:center;font:700 23px/1 "Arial Narrow",system-ui,sans-serif}
+.card b small{display:block;font-size:18px}
+.card i{position:absolute;right:5px;bottom:4px;font-style:normal;font-size:34px;line-height:1}
+.card i.court{font-size:30px;right:4px;left:26px;top:26px;bottom:8px;border:2px solid currentColor;border-radius:6px;display:flex;align-items:center;justify-content:center;background:#ffd35c40}
+.card.target{outline:4px dashed #ffd35c;outline-offset:-4px}
+.card.new{animation:deal .34s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes deal{from{opacity:0;transform:translateY(-60px) rotate(-25deg) scale(1.3)}}
+.back{display:block;width:56px;height:82px;border-radius:8px;border:3px solid #fff;background:repeating-linear-gradient(45deg,var(--back-a) 0 5px,var(--back-b) 5px 10px)}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 12px;min-height:52px}
+.status{background:#000a;border-radius:99px;padding:10px 16px;font-weight:800;color:#ffe66b;font-size:14px}
+.controls .btn{min-width:112px;padding:13px;font-size:17px}
+#hand{display:flex;justify-content:safe center;overflow-x:auto;overflow-y:hidden;padding:18px 10px 4px;min-height:136px;scrollbar-width:none}
+#hand .card{width:72px;height:110px;margin-left:var(--overlap,-12px);box-shadow:-3px 0 8px #0006;transition:translate .15s}
+#hand .card:first-child{margin-left:0}
+#hand .card b{font-size:28px}#hand .card b small{font-size:23px}
+#hand .card.on{translate:0 -10px;box-shadow:0 0 0 3px #ffd35c,0 0 14px #ffd35c}
+#hand .card.sel{translate:0 -17px;box-shadow:0 0 0 4px #2ee56b}
+#hand .card.off{filter:brightness(.8)}
+.bottom{display:flex;gap:8px;align-items:center;padding:6px 8px calc(8px + env(safe-area-inset-bottom));background:#050d22}
+.talk{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.talk div{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+.talk button{flex:1 0 auto;padding:4px 9px;border-radius:9px;background:#132e72;font-size:12px;font-weight:800;color:#bcd2ff}
+.talk .em button{font-size:22px;padding:1px 8px}
+.mebox{position:relative;width:86px;text-align:center;font-size:12px;font-weight:800}
+.mebox .name{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.overlay{position:absolute;inset:0;z-index:8;background:#000b;display:flex;align-items:center;justify-content:center;padding:24px}
+.dialog{width:100%;max-width:320px;text-align:center;background:#0a1740;border:1px solid #2c57c9;border-radius:22px;padding:20px;animation:pop .3s}
+.dialog h2{margin:4px 0}
+.dialog .big-icon{font-size:60px}
+.plus{color:#4dff8a}.minus{color:#ff6b81}
+#toast{position:fixed;left:16px;right:16px;top:calc(12px + var(--top));z-index:20;background:#173a8f;border:1px solid #6ea0ff;border-radius:14px;padding:12px;text-align:center;font-weight:700;display:none;max-width:448px;margin:0 auto}
+@media (max-height:700px){
+ .ring{width:50px;height:50px}.ring .ava{width:42px;height:42px;font-size:20px}.badge,.lvl{top:30px}
+ #hand{min-height:112px;padding-top:15px}#hand .card{width:60px;height:90px}#hand .card b{font-size:22px}#hand .card b small{font-size:18px}
+ .card{width:52px;height:76px}.pair{width:58px;height:84px}.card i{font-size:28px}.card i.court{left:22px;top:22px;font-size:22px}
+ .back{width:44px;height:66px}.slot{width:52px;height:76px}.talk .em{display:none}.felt-area{min-height:96px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+// ═════ Фишки и ранги ═════
+// Прогресс игрока: фишки (только игровые), рейтинг, ранги, задания, оформление.
+const RANKS = [
+  { at: 0, name: 'Новичок', icon: '🌱', reward: 0 },
+  { at: 100, name: 'Любитель', icon: '🥉', reward: 500 },
+  { at: 250, name: 'Игрок', icon: '🥈', reward: 1000 },
+  { at: 500, name: 'Знаток', icon: '🥇', reward: 2000 },
+  { at: 900, name: 'Мастер', icon: '💎', reward: 4000, back: 'ruby' },
+  { at: 1500, name: 'Гроссмейстер', icon: '👑', reward: 8000, felt: 'royal' },
+  { at: 2500, name: 'Легенда', icon: '🔥', reward: 20000, back: 'gold' },
+];
+const BETS = [100, 250, 500, 1000, 2500, 5000];
+const BACKS = {
+  violet: { name: 'Аметист', price: 0, a: '#6c5ce7', b: '#4130a8' },
+  emerald: { name: 'Изумруд', price: 1500, a: '#00b894', b: '#00695c' },
+  ocean: { name: 'Океан', price: 3000, a: '#2e9bff', b: '#1450a3' },
+  ruby: { name: 'Рубин', rank: 'Мастер', a: '#ff5c77', b: '#9c1c3c' },
+  gold: { name: 'Золото', rank: 'Легенда', a: '#ffd35c', b: '#b7791f' },
+};
+const FELTS = {
+  green: { name: 'Классика', price: 0, a: '#13774b', b: '#06301f' },
+  blue: { name: 'Ночь', price: 2000, a: '#1f5aa8', b: '#0a1f45' },
+  red: { name: 'Бордо', price: 4000, a: '#8e2f45', b: '#35101b' },
+  royal: { name: 'Королевский', rank: 'Гроссмейстер', a: '#5b35a8', b: '#1d0f45' },
+};
+const TASKS = [
+  { id: 'play', title: 'Сыграйте 3 партии', goal: 3, reward: 300 },
+  { id: 'win', title: 'Победите 2 раза', goal: 2, reward: 500 },
+  { id: 'clean', title: 'Победите, ни разу не взяв карты', goal: 1, reward: 700 },
+];
+const DAILY = 500;
+
+const freshSave = () => ({
+  chips: 3000, rating: 0, peak: 0, games: 0, wins: 0, losses: 0, draws: 0, streak: 0, best: 0,
+  claimed: [], bonusDay: '', day: '', progress: {}, done: [], owned: ['b:violet', 'f:green'],
+  back: 'violet', felt: 'green', nick: '', avatar: 0, pending: null,
+});
+
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const rankIndex = (rating) => RANKS.reduce((best, r, i) => (rating >= r.at ? i : best), 0);
+
+function newDay(s) {
+  if (s.day !== today()) { s.day = today(); s.progress = {}; s.done = []; }
+}
+
+// Списывает ставку в начале партии.
+function startStake(s, gid, bet) {
+  if (s.pending && s.pending.gid === gid) return false;
+  s.chips = Math.max(0, s.chips - bet);
+  s.pending = { gid, bet };
+  return true;
+}
+
+// Итог партии. fool === null означает ничью.
+function finishGame(s, { gid, fool, you, players, took, bot }) {
+  if (!s.pending || s.pending.gid !== gid) return null;
+  const { bet } = s.pending;
+  s.pending = null;
+  newDay(s);
+  const result = fool === null ? 'draw' : fool === you ? 'loss' : 'win';
+  const payout = result === 'draw' ? bet : result === 'win' ? Math.floor((bet * players) / (players - 1)) : 0;
+  const delta = { win: bot ? 10 : 25, loss: bot ? -5 : -15, draw: bot ? 2 : 5 }[result];
+  const before = s.rating;
+  s.chips += payout;
+  s.rating = Math.max(0, s.rating + delta);
+  s.peak = Math.max(s.peak, s.rating);
+  s.games++;
+  s[{ win: 'wins', loss: 'losses', draw: 'draws' }[result]]++;
+  s.streak = result === 'win' ? s.streak + 1 : 0;
+  s.best = Math.max(s.best, s.streak);
+  s.progress.play = (s.progress.play || 0) + 1;
+  if (result === 'win') {
+    s.progress.win = (s.progress.win || 0) + 1;
+    if (!took) s.progress.clean = 1;
+  }
+  return { result, net: payout - bet, rating: s.rating - before };
+}
+
+// Партия прервана. leftByMe — вышел сам игрок: ставка сгорает.
+function abortGame(s, { leftByMe, share = 0 }) {
+  if (!s.pending) return 0;
+  const { bet } = s.pending;
+  s.pending = null;
+  if (leftByMe) {
+    s.rating = Math.max(0, s.rating - 15); s.games++; s.losses++; s.streak = 0;
+    return -bet;
+  }
+  s.chips += bet + share;
+  return share;
+}
+
+function claimRank(s, i) {
+  const r = RANKS[i];
+  if (!r || !r.reward || s.claimed.includes(i) || s.peak < r.at) return 0;
+  s.claimed.push(i);
+  s.chips += r.reward;
+  if (r.back) s.owned.push('b:' + r.back);
+  if (r.felt) s.owned.push('f:' + r.felt);
+  return r.reward;
+}
+
+function claimTask(s, id) {
+  newDay(s);
+  const t = TASKS.find((x) => x.id === id);
+  if (!t || s.done.includes(id) || (s.progress[id] || 0) < t.goal) return 0;
+  s.done.push(id); s.chips += t.reward;
+  return t.reward;
+}
+
+function claimDaily(s) {
+  if (s.bonusDay === today()) return 0;
+  s.bonusDay = today(); s.chips += DAILY;
+  return DAILY;
+}
+
+function buy(s, kind, key) {
+  const item = (kind === 'b' ? BACKS : FELTS)[key];
+  const tag = `${kind}:${key}`;
+  if (!item) return false;
+  if (!s.owned.includes(tag)) {
+    if (item.rank || s.chips < item.price) return false;
+    s.chips -= item.price; s.owned.push(tag);
+  }
+  s[kind === 'b' ? 'back' : 'felt'] = key;
+  return true;
+}
+
+// ═════ Приложение ═════
+// ───── Telegram и сохранение ─────
+// Прямая ссылка на Mini App из BotFather, например 'https://t.me/мой_бот/play'.
+const TG_APP_LINK = 'https://t.me/durakfrbot/Play';
+const tg = window.Telegram && window.Telegram.WebApp;
+const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
+if (tg) {
+  tg.ready(); tg.expand();
+  try { tg.disableVerticalSwipes(); tg.setHeaderColor('#050a1c'); tg.setBackgroundColor('#050a1c'); } catch {}
+}
+const app = document.getElementById('app');
+const params = new URLSearchParams(location.search);
+const KEY = 'durak-save-v2';
+const FACES = ['🦊', '🐻', '🐼', '🐯', '🦁', '🐸', '🐵', '🐺', '🦉', '🐙', '🐲', '😎'];
+const EMOTES = ['😄', '😎', '🤔', '😭', '😡', '👏'];
+const PHRASES = ['Привет!', 'Скорее!', 'Отлично!', 'Ой-ой', 'Спасибо за игру!'];
+const SYM = { S: '♠', H: '♥', D: '♦', C: '♣' };
+const FACE = { 11: 'В', 12: 'Д', 13: 'К', 14: 'Т' };
+const COURT = { 11: '⚔', 12: '♛', 13: '♚' };
+
+function loadSave() {
+  try { return { ...freshSave(), ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return freshSave(); }
+}
+const save = loadSave();
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} }
+// Партия, брошенная закрытием приложения: ставка уже списана и не возвращается.
+if (save.pending) abortGame(save, { leftByMe: true });
+newDay(save);
+if (!save.nick && !tgUser) save.nick = 'Гость' + (1000 + Math.floor(Math.random() * 9000));
+persist();
+
+const cleanName = (n) => String(n || 'Игрок').trim().slice(0, 33) || 'Игрок';
+// Только серверы Telegram: чужой игрок не должен подсовывать свои адреса.
+const cleanPhoto = (u) => (typeof u === 'string' && u.startsWith('https://t.me/') ? u.slice(0, 300) : '');
+const myName = () => cleanName(save.nick || (tgUser && (tgUser.username ? '@' + tgUser.username : tgUser.first_name)));
+const myPhoto = () => (tgUser && save.avatar === -1 ? cleanPhoto(tgUser.photo_url) : '');
+const myAvatar = () => Math.max(0, save.avatar);
+const meCard = () => ({ name: myName(), photo: myPhoto(), avatar: myPhoto() ? -1 : myAvatar(), rank: rankIndex(save.rating) });
+const cleanMember = (id, m = {}) => ({
+  id, name: cleanName(m.name), photo: cleanPhoto(m.photo),
+  avatar: Number.isInteger(m.avatar) && FACES[m.avatar] ? m.avatar : 0,
+  rank: Number.isInteger(m.rank) && RANKS[m.rank] ? m.rank : 0,
+});
+// Если фото нет, а у игрока выбран режим фото из Telegram, берём первую рожицу.
+if (!tgUser && save.avatar < 0) save.avatar = 0;
+if (tgUser && tgUser.photo_url && !save.picked) save.avatar = -1;
+
+// ───── Помощники интерфейса ─────
+function el(tag, props = {}, ...kids) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids.flat().filter((k) => k !== null && k !== undefined && k !== false));
+  return e;
+}
+const button = (text, onclick, cls = 'btn', extra = {}) => el('button', { textContent: text, onclick, className: cls, ...extra });
+const coin = () => el('span', { className: 'coin' });
+const money = (n) => n.toLocaleString('ru-RU');
+
+function toast(text) {
+  const box = document.getElementById('toast');
+  box.textContent = text; box.style.display = 'block';
+  clearTimeout(toast.t); toast.t = setTimeout(() => (box.style.display = 'none'), 2800);
+}
+function buzz(kind) { try { tg.HapticFeedback.impactOccurred(kind || 'light'); } catch {} }
+
+function avatar(m, cls = '') {
+  const box = el('div', { className: 'ava ' + cls, textContent: m ? (m.bot ? '🤖' : FACES[m.avatar] || FACES[0]) : '+' });
+  if (m && m.photo) box.append(el('img', { src: m.photo, alt: '', referrerPolicy: 'no-referrer', onerror: (e) => e.target.remove() }));
+  return box;
+}
+
+function applyTheme() {
+  const back = BACKS[save.back] || BACKS.violet, felt = FELTS[save.felt] || FELTS.green;
+  const style = document.documentElement.style;
+  style.setProperty('--back-a', back.a); style.setProperty('--back-b', back.b);
+  style.setProperty('--felt-a', felt.a); style.setProperty('--felt-b', felt.b);
+}
+
+// ───── Сеть ─────
+// Адрес сервера. Пусто — тот же адрес, откуда открыта страница (Render отдаёт и страницу, и игру).
+// Если страница лежит на другом хостинге (например, Vercel), впишите сюда адрес сервера на Render.
+const SERVER = '';
+let view = 'home';
+let token = '', roomCode = '', stream = null, session = 0, wake = false;
+let state = null, selected = null, deadline = 0, seen = new Set(), emotes = {}, result = null;
+let publicTables = [], scanning = false;
+const opts = { bet: 100, deck: 36, mode: 'podkidnoy', max: 2, throwers: 'all', time: 30, open: false };
+const weight = (g, c) => parseInt(c, 10) + (c.slice(-1) === g.trump ? 20 : 0);
+const isHost = () => !!(state && state.hostId === state.you);
+
+async function api(path, body, ms = 45000) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
+  try {
+    const r = await fetch(SERVER + path, { method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined, signal: ctl.signal });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Ошибка сервера');
+    return j;
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error('Сервер не отвечает. Бесплатный сервер просыпается около минуты, попробуйте ещё раз.');
+    if (e instanceof TypeError) throw new Error('Нет связи с сервером. Проверьте интернет или VPN.');
+    throw e;
+  } finally { clearTimeout(t); }
+}
+
+function leaveNetwork() {
+  session++;
+  if (stream) stream.close();
+  stream = null; token = roomCode = ''; state = selected = result = null;
+  seen = new Set(); emotes = {};
+}
+
+function stopScout() { scanning = false; }
+
+async function scan() {
+  const mine = ++scan.n;
+  scanning = true; publicTables = [];
+  if (view === 'home') drawTables();
+  try {
+    const list = await api('/api/tables', null, 20000);
+    if (mine !== scan.n) return;
+    publicTables = list.filter((t) => BETS.includes(t.bet)).map((t) => ({ ...t, members: (t.members || []).slice(0, 6).map((x) => cleanMember('', x)) }));
+  } catch { if (mine === scan.n) publicTables = []; }
+  if (mine === scan.n) { scanning = false; if (view === 'home') drawTables(); }
+}
+scan.n = 0;
+
+// Вход за стол: создаём новый или садимся по коду. Затем слушаем сервер.
+async function enter(body, waitText) {
+  if (save.chips < opts.bet && !body.room) return toast('Не хватает фишек на эту ставку');
+  leaveNetwork(); stopScout();
+  const mine = session;
+  view = 'wait'; waiting(waitText);
+  try {
+    const r = await api('/api/join', { me: meCard(), chips: save.chips, ...body });
+    if (mine !== session) return;
+    token = r.token; roomCode = r.room;
+    openStream(mine);
+  } catch (e) { if (mine === session) { toast(e.message); goHome(); } }
+}
+
+function openStream(mine) {
+  let got = false;
+  const es = (stream = new EventSource(`${SERVER}/events?room=${roomCode}&token=${token}`));
+  es.onmessage = (e) => {
+    if (mine !== session) return;
+    got = true;
+    let msg; try { msg = JSON.parse(e.data); } catch { return; }
+    if (msg.type === 'state') {
+      // Не садимся за стол, если фишек на ставку не осталось.
+      if (msg.game && !msg.game.over && (!save.pending || save.pending.gid !== msg.gid) && save.chips < msg.bet) {
+        api('/api/action', { token, room: roomCode, action: { type: 'leave' } }).catch(() => {});
+        toast('Не хватает фишек на ставку'); return goHome();
+      }
+      receive(msg);
+    } else if (msg.type === 'aborted') aborted(Math.max(0, Math.min(Number(msg.share) || 0, 5000)));
+    else if (msg.type === 'emote') showEmote(msg.from, msg.i);
+  };
+  es.onerror = () => {
+    if (mine !== session) return;
+    // Браузер сам переподключается; если сервер закрыл поток насовсем, выходим.
+    if (es.readyState === 2) lost(got);
+  };
+  setTimeout(() => { if (mine === session && !got) { toast('Сервер не ответил. Попробуйте ещё раз.'); goHome(); } }, 30000);
+}
+
+function lost() {
+  const had = !!save.pending;
+  abortGame(save, { leftByMe: false }); persist();
+  toast(had ? 'Связь со столом потеряна. Ставка возвращена.' : 'Стол закрыт');
+  goHome();
+}
+
+const startBot = () => enter({ create: opts, bots: opts.max - 1 }, 'Готовим стол…');
+const createTable = (open = opts.open) => enter({ create: { ...opts, open } }, open ? 'Открываем стол…' : 'Создаём стол…');
+const join = (code) => enter({ room: code }, 'Подключаемся…');
+
+// ───── События партии ─────
+function aborted(share) {
+  if (save.pending) {
+    abortGame(save, { leftByMe: false, share }); persist();
+    toast(`Игрок вышел. Ставка возвращена, бонус +${money(share)}`);
+  }
+}
+
+function receive(s) {
+  const first = !state;
+  const old = state;
+  state = s;
+  selected = null;
+  deadline = Date.now() + s.left;
+  const g = s.game;
+  if (g && !g.over) {
+    if (startStake(save, s.gid, s.bet)) { seen = new Set(); result = null; persist(); }
+    if (s.active.includes(s.you) && !(old && old.active && old.active.includes(s.you))) buzz();
+  } else if (g && g.over) {
+    const done = finishGame(save, {
+      gid: s.gid, fool: g.fool, you: s.you, players: g.players.length, took: g.players[g.me].took,
+      bot: s.members.some((m) => m.bot),
+    });
+    if (done) { result = done; persist(); buzz('heavy'); }
+  } else {
+    result = null;
+  }
+  if (first || view === 'wait' || view === 'game') { view = 'game'; render(); }
+}
+
+function send(action) {
+  if (!token) return;
+  api('/api/action', { token, room: roomCode, action }, 15000).catch((e) => toast(e.message));
+}
+
+function showEmote(from, i) {
+  const text = [...EMOTES, ...PHRASES][i];
+  if (!text || !state) return;
+  const mark = (emotes[from] = { text, until: Date.now() + 2500 });
+  if (view === 'game' && state.game) render();
+  setTimeout(() => { if (emotes[from] === mark) { delete emotes[from]; if (view === 'game' && state && state.game) render(); } }, 2500);
+}
+
+const say = (i) => send({ type: 'emote', i });
+
+function leaveTable() {
+  const running = state && state.game && !state.game.over;
+  if (running && !confirm('Выйти из партии? Ставка сгорит.')) return;
+  if (running) { abortGame(save, { leftByMe: true }); persist(); }
+  if (token) api('/api/action', { token, room: roomCode, action: { type: 'leave' } }, 8000).catch(() => {});
+  goHome();
+}
+
+// ───── Экраны ─────
+function goHome() { leaveNetwork(); view = 'home'; home(); scan(); }
+function open(name) { stopScout(); view = name; ({ home: () => { home(); scan(); }, ranks, tasks, shop, profile })[name](); }
+
+function nav() {
+  const items = [['shop', '🛒', 'Магазин'], ['tasks', '📋', 'Задания'], ['home', '🃏', 'Играть'], ['ranks', '🏆', 'Ранги'], ['profile', '👤', 'Профиль']];
+  const alerts = {
+    tasks: TASKS.some((t) => !save.done.includes(t.id) && (save.progress[t.id] || 0) >= t.goal) || save.bonusDay !== today(),
+    ranks: RANKS.some((r, i) => r.reward && save.peak >= r.at && !save.claimed.includes(i)),
+  };
+  return el('div', { className: 'nav' }, items.map(([id, icon, title]) =>
+    el('button', { className: `${view === id ? 'on' : ''} ${alerts[id] ? 'dot' : ''}`, onclick: () => open(id) },
+      el('span', { textContent: icon }), title)));
+}
+
+function page(title, ...body) {
+  const scroll = el('div', { className: 'scroll' }, ...body);
+  const top = app.querySelector('.scroll'), y = app.dataset.title === title && top ? top.scrollTop : 0;
+  app.dataset.title = title;
+  app.replaceChildren(title ? el('div', { className: 'head' }, el('span', { textContent: title }), el('span', {}, coin(), money(save.chips))) : '', scroll, nav());
+  scroll.scrollTop = y;
+}
+
+function waiting(text) {
+  app.dataset.title = '';
+  app.replaceChildren(el('div', { className: 'scroll', style: 'text-align:center;padding-top:120px' },
+    el('p', { textContent: text }), button('Отмена', goHome)));
+}
+
+function cycle(key, values) { opts[key] = values[(values.indexOf(opts[key]) + 1) % values.length]; home(); }
+
+function fixOptions() {
+  const most = Math.min(6, opts.deck / 6);
+  if (opts.max > most) opts.max = most;
+}
+
+function home() {
+  fixOptions();
+  const rank = rankIndex(save.rating), next = RANKS[rank + 1];
+  const part = next ? ((save.rating - RANKS[rank].at) / (next.at - RANKS[rank].at)) * 100 : 100;
+  const opt = (title, value, key, values) => el('button', { onclick: () => cycle(key, values), ariaLabel: title },
+    value, el('small', { textContent: title }));
+  const step = (d) => { opts.bet = BETS[Math.max(0, Math.min(BETS.length - 1, BETS.indexOf(opts.bet) + d))]; home(); };
+  const code = el('input', { className: 'field', placeholder: 'Код стола', maxLength: 6, value: linkCode });
+  const ringBox = el('div', { className: 'ring prog' }, el('div', { className: 'ava', textContent: RANKS[rank].icon }));
+  ringBox.style.setProperty('--p', part);
+  page('',
+    el('div', { className: 'hero' },
+      el('button', { onclick: () => open('profile') }, avatar(meCard()), el('b', { textContent: myName() })),
+      el('button', { onclick: () => open('ranks') }, ringBox, el('b', { textContent: `${RANKS[rank].name} · ${save.rating}` })),
+      el('button', { onclick: () => { const n = claimDaily(save) || helpChips(); persist(); toast(n ? `+${money(n)} фишек` : 'Бонус уже получен, приходите завтра'); home(); } },
+        el('div', { className: 'chipicon', textContent: '+' }), el('b', { textContent: money(save.chips) }))),
+    el('div', { className: 'tiles' },
+      el('button', { className: 't1', onclick: () => open('tasks') }, el('span', { textContent: '📋' }), 'Задания'),
+      el('button', { className: 't2', onclick: () => open('ranks') }, el('span', { textContent: '👑' }), 'Награды'),
+      el('button', { className: 't3', onclick: () => { startBot(); } }, el('span', { textContent: '🤖' }), 'С ботом')),
+    el('div', { className: 'play' },
+      el('div', { className: 'betrow' }, button('−', () => step(-1), '', { disabled: opts.bet === BETS[0], ariaLabel: 'Меньше ставка' }),
+        el('div', { className: 'bet' }, coin(), money(opts.bet), el('small', { textContent: 'ставка' })),
+        button('+', () => step(1), '', { disabled: opts.bet === BETS[BETS.length - 1], ariaLabel: 'Больше ставка' })),
+      el('div', { className: 'opts' },
+        opt('колода', String(opts.deck), 'deck', [24, 36, 52]),
+        opt(opts.mode === 'podkidnoy' ? 'подкидной' : 'переводной', opts.mode === 'podkidnoy' ? '↺' : '⇄', 'mode', ['podkidnoy', 'perevodnoy']),
+        opt('игроки', String(opts.max), 'max', [2, 3, 4, 5, 6].filter((n) => n <= opts.deck / 6)),
+        opt(opts.throwers === 'all' ? 'все кидают' : 'соседи', opts.throwers === 'all' ? '✳' : '↔', 'throwers', ['all', 'near']),
+        opt('сек/ход', String(opts.time), 'time', [15, 30, 60])),
+      button('ИГРАТЬ', quickPlay, 'go')),
+    el('div', { className: 'row2' },
+      button(opts.open ? '🌐 Виден всем' : '🔒 Приватный', () => { opts.open = !opts.open; home(); }, 'privacy'),
+      button('Создать стол', () => createTable())),
+    el('div', { className: 'code' }, code, button('Войти', () => {
+      const v = code.value.trim().toUpperCase();
+      if (v.length !== 6) return toast('Код состоит из 6 знаков');
+      join(v);
+    })),
+    el('div', { className: 'title' }, el('span', { textContent: 'Открытые столы' }), button('⟳ Обновить', () => { scan(); drawTables(); })),
+    el('div', { className: 'tables', id: 'tables' }));
+  drawTables();
+}
+
+function helpChips() {
+  if (save.chips >= BETS[0]) return 0;
+  save.chips += 300;
+  return 300;
+}
+
+const matches = (t) => !t.running && t.members.length < t.max && t.bet === opts.bet && t.deck === opts.deck &&
+  t.mode === opts.mode && t.max === opts.max && t.throwers === opts.throwers;
+
+// «Играть»: садимся за подходящий открытый стол или открываем свой.
+function quickPlay() {
+  if (save.chips < opts.bet) return toast('Не хватает фишек на эту ставку');
+  const found = publicTables.find(matches);
+  if (found) return join(found.code);
+  if (scanning) return toast('Ищем столы, нажмите ещё раз через пару секунд');
+  createTable(true);
+}
+
+function drawTables() {
+  const box = document.getElementById('tables');
+  if (!box) return;
+  if (!publicTables.length) {
+    return box.replaceChildren(el('div', { className: 'empty', textContent: scanning ? 'Ищем столы…' : 'Открытых столов пока нет. Нажмите «ИГРАТЬ», и появится ваш.' }));
+  }
+  box.replaceChildren(...publicTables.map((t) => {
+    const free = !t.running && t.members.length < t.max;
+    return el('button', { className: 'mini', disabled: !free, onclick: () => (save.chips < t.bet ? toast('Не хватает фишек') : join(t.code)) },
+      el('div', { className: 'seats' }, Array.from({ length: Math.min(6, t.max) }, (_, i) => avatar(t.members[i]))),
+      el('div', { className: 'felt', textContent: `${t.deck} ${t.mode === 'perevodnoy' ? '⇄' : '↺'}` }),
+      el('div', {}, coin(), money(t.bet), t.running ? ' · идёт игра' : ''));
+  }));
+}
+
+function ranks() {
+  const current = rankIndex(save.rating);
+  page('Ранги',
+    el('div', { className: 'card-box' }, el('div', { className: 'line' },
+      el('div', { className: 'rankicon', textContent: RANKS[current].icon }),
+      el('div', { className: 'grow' }, el('b', { textContent: `${RANKS[current].name} · рейтинг ${save.rating}` }),
+        el('small', { textContent: RANKS[current + 1] ? `До ранга «${RANKS[current + 1].name}»: ${RANKS[current + 1].at - save.rating}` : 'Высший ранг' }))),
+      el('small', { textContent: 'Победа +25, поражение −15, ничья +5. С ботом: +10, −5, +2.' })),
+    RANKS.map((r, i) => {
+      const got = save.claimed.includes(i), reached = save.peak >= r.at;
+      const gift = r.back ? ` + рубашка «${BACKS[r.back].name}»` : r.felt ? ` + стол «${FELTS[r.felt].name}»` : '';
+      return el('div', { className: 'card-box line' },
+        el('div', { className: 'rankicon', textContent: r.icon }),
+        el('div', { className: 'grow' }, el('b', { textContent: r.name }),
+          el('small', { textContent: r.reward ? `${r.at} очков · ${money(r.reward)} фишек${gift}` : 'Стартовый ранг' })),
+        !r.reward ? null : got ? el('span', { textContent: '✅' })
+          : button(reached ? 'Забрать' : '🔒', () => { const n = claimRank(save, i); persist(); if (n) toast(`+${money(n)} фишек`); ranks(); }, 'btn green', { disabled: !reached }));
+    }));
+}
+
+function tasks() {
+  newDay(save);
+  page('Задания',
+    el('div', { className: 'card-box line' }, el('div', { className: 'rankicon', textContent: '🎁' }),
+      el('div', { className: 'grow' }, el('b', { textContent: 'Ежедневный бонус' }), el('small', { textContent: `${DAILY} фишек раз в день` })),
+      button('Забрать', () => { const n = claimDaily(save); persist(); if (n) toast(`+${n} фишек`); tasks(); }, 'btn green', { disabled: save.bonusDay === today() })),
+    TASKS.map((t) => {
+      const have = Math.min(save.progress[t.id] || 0, t.goal), done = save.done.includes(t.id);
+      const bar = el('div', { className: 'bar' }, el('span', { style: `width:${(have / t.goal) * 100}%` }));
+      return el('div', { className: 'card-box line' },
+        el('div', { className: 'grow' }, el('b', { textContent: t.title }), el('small', { textContent: `${have}/${t.goal} · награда ${t.reward}` }), bar),
+        done ? el('span', { textContent: '✅' })
+          : button('Забрать', () => { const n = claimTask(save, t.id); persist(); if (n) toast(`+${n} фишек`); tasks(); }, 'btn green', { disabled: have < t.goal }));
+    }));
+}
+
+function shop() {
+  const grid = (kind, list) => el('div', { className: 'shop' }, Object.entries(list).map(([key, item]) => {
+    const owned = save.owned.includes(`${kind}:${key}`), on = save[kind === 'b' ? 'back' : 'felt'] === key;
+    const sample = el('div', { className: `sample ${kind === 'f' ? 'table' : ''}` });
+    sample.style.setProperty('--a', item.a); sample.style.setProperty('--b', item.b);
+    const label = on ? 'Выбрано' : owned ? 'Выбрать' : item.rank ? `Ранг «${item.rank}»` : `${money(item.price)} фишек`;
+    return el('button', { className: `item ${on ? 'on' : ''}`, onclick: () => {
+      if (!buy(save, kind, key)) return toast(item.rank ? `Награда за ранг «${item.rank}»` : 'Не хватает фишек');
+      persist(); applyTheme(); shop();
+    } }, sample, el('b', { textContent: item.name }), el('div', { textContent: label }));
+  }));
+  page('Магазин',
+    el('div', { className: 'title', textContent: 'Рубашки карт' }), grid('b', BACKS),
+    el('div', { className: 'title', textContent: 'Столы' }), grid('f', FELTS),
+    el('p', { style: 'opacity:.6;text-align:center', textContent: 'Фишки только игровые: их нельзя купить за деньги или вывести.' }));
+}
+
+function profile() {
+  const input = el('input', { className: 'field', value: myName(), maxLength: 20, ariaLabel: 'Ник' });
+  const pick = (v) => { save.avatar = v; save.picked = true; persist(); profile(); };
+  const rank = RANKS[rankIndex(save.rating)];
+  const rate = save.games ? Math.round((save.wins / save.games) * 100) : 0;
+  page('Профиль',
+    el('div', { className: 'card-box', style: 'text-align:center' }, avatar(meCard(), 'big'),
+      el('h2', { textContent: myName() }), el('div', { textContent: `${rank.icon} ${rank.name}` })),
+    el('div', { className: 'stats' }, [[save.games, 'Партий'], [rate + '%', 'Побед'], [save.rating, 'Рейтинг'],
+      [save.wins, 'Выиграно'], [save.losses, 'Проиграно'], [save.best, 'Лучшая серия']]
+      .map(([v, t]) => el('div', {}, el('b', { textContent: v }), t))),
+    el('div', { className: 'title', textContent: 'Ник' }),
+    el('div', { className: 'code' }, input, button('Сохранить', () => {
+      save.nick = input.value.trim().slice(0, 20); persist(); toast('Ник сохранён'); profile();
+    })),
+    tgUser ? button('Взять ник из Telegram', () => { save.nick = ''; persist(); profile(); }) : null,
+    el('div', { className: 'title', textContent: 'Аватар' }),
+    tgUser && tgUser.photo_url ? button('Фото из Telegram', () => pick(-1)) : null,
+    el('div', { className: 'faces' }, FACES.map((f, i) => button(f, () => pick(i), !myPhoto() && myAvatar() === i ? 'on' : ''))),
+    el('p', { style: 'opacity:.6;text-align:center', textContent: 'Прогресс хранится только на этом устройстве.' }));
+}
+
+// ───── Стол ─────
+function card(c, cls = '', onclick = null, key = '') {
+  const suit = c.slice(-1), rank = parseInt(c, 10);
+  const fresh = key && !seen.has(key + c);
+  if (key) seen.add(key + c);
+  return el('button', { className: `card ${'HD'.includes(suit) ? 'red' : ''} ${cls} ${fresh ? 'new' : ''}`, onclick },
+    el('b', {}, String(FACE[rank] || rank), el('small', { textContent: SYM[suit] })),
+    COURT[rank] ? el('i', { className: 'court', textContent: COURT[rank] }) : el('i', { textContent: SYM[suit] }));
+}
+const back = () => el('span', { className: 'back' });
+
+function invite() {
+  const link = TG_APP_LINK ? `${TG_APP_LINK}?startapp=${state.code}` : `${location.origin}${location.pathname}?room=${state.code}`;
+  const text = `Сыграем в дурака? Код стола: ${state.code}`;
+  if (tg && tg.initData) return tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`);
+  prompt('Отправьте эту ссылку другу', link);
+}
+
+function lobby() {
+  seen = new Set();
+  app.dataset.title = '';
+  const chips = [state.mode === 'perevodnoy' ? 'переводной' : 'подкидной', `колода ${state.deck}`, `${state.time} с`, state.throwers === 'all' ? 'кидают все' : 'кидают соседи'];
+  app.replaceChildren(
+    el('div', { className: 'head' }, button('‹', leaveTable, '', { ariaLabel: 'Назад' }), el('span', { textContent: state.open ? 'Открытый стол' : 'Приватный стол' }), el('span', {}, coin(), money(state.bet))),
+    el('div', { className: 'scroll', style: 'text-align:center' },
+      el('div', { className: 'card-box' },
+        state.open ? el('b', { textContent: 'Стол виден всем в лобби' }) : el('div', {}, 'Код для друзей', el('div', { className: 'bet', style: 'letter-spacing:8px;font-size:34px', textContent: state.code })),
+        el('div', { textContent: chips.join(' · ') })),
+      el('div', { className: 'tables', style: 'grid-template-columns:repeat(3,1fr)' }, Array.from({ length: state.max }, (_, i) => {
+        const m = state.members[i];
+        return el('div', { className: 'mini' }, avatar(m), el('div', { textContent: m ? m.name : 'Свободно', style: 'overflow:hidden;white-space:nowrap;text-overflow:ellipsis' }),
+          el('small', { textContent: m ? RANKS[m.rank].icon : '' }));
+      })),
+      isHost() && !state.open ? button('Позвать друзей', invite, 'btn wide') : null,
+      isHost() ? button('Начать игру', () => send({ type: 'start' }), 'btn green wide', { disabled: state.members.length < 2 || save.chips < state.bet })
+        : el('p', { textContent: 'Ждём начала…' }),
+      el('p', { style: 'opacity:.6', textContent: 'Полный стол начинается сам.' })));
+}
+
+function play(c) {
+  const m = state.game.moves;
+  if (m.attack.includes(c)) return send({ type: 'attack', card: c });
+  const targets = m.defend[c] || [], transfer = m.transfer.includes(c);
+  if (targets.length === 1 && !transfer) return send({ type: 'defend', card: c, target: targets[0] });
+  if (targets.length || transfer) { selected = selected === c ? null : c; return render(); }
+  toast('Этой картой сейчас нельзя ходить');
+}
+
+function seat(m, p, g, i) {
+  const ring = el('div', { className: `ring ${state.active.includes(m.id) ? 'run' : ''}` }, avatar(m));
+  const bubble = emotes[m.id] && emotes[m.id].until > Date.now() ? el('div', { className: 'bubble', textContent: emotes[m.id].text }) : null;
+  return { ring, bubble, cls: g.over ? '' : i === g.defender ? 'def' : i === g.attacker ? 'att' : '' };
+}
+
+function render() {
+  const g = state.game;
+  if (!g) return lobby();
+  app.dataset.title = '';
+  const m = g.moves, n = g.players.length;
+  const who = Object.fromEntries(state.members.map((x) => [x.id, x]));
+  const member = (id) => who[id] || { id, name: 'Игрок', avatar: 0, rank: 0 };
+  if (!g.table.length) for (const k of [...seen]) if (k.startsWith('t')) seen.delete(k);
+
+  const foes = el('div', { className: 'foes' }, Array.from({ length: n - 1 }, (_, k) => {
+    const i = (g.me + k + 1) % n, p = g.players[i], who2 = member(p.id);
+    const s = seat(who2, p, g, i);
+    return el('div', { className: `who ${s.cls}` }, s.ring, el('span', { className: 'lvl', textContent: who2.bot ? '' : RANKS[who2.rank].icon }),
+      el('span', { className: 'badge', textContent: p.count }), el('span', { className: 'name', textContent: who2.name }), s.bubble);
+  }));
+
+  const deck = el('div', { className: 'deck' },
+    g.deckSize ? [card(g.trumpCard), g.deckSize > 1 ? back() : null, el('b', { textContent: g.deckSize })]
+      : el('span', { className: 'suit', textContent: SYM[g.trump] }));
+  const pairs = g.table.map((pair, t) => {
+    const can = selected && (m.defend[selected] || []).includes(t);
+    return el('div', { className: 'pair' },
+      card(pair.a, can ? 'target' : '', can ? () => send({ type: 'defend', card: selected, target: t }) : null, 't'),
+      pair.d ? card(pair.d, '', null, 't') : null);
+  });
+  const slot = selected && m.transfer.includes(selected)
+    ? button('⇄', () => send({ type: 'transfer', card: selected }), 'slot', { ariaLabel: 'Перевести' }) : null;
+  const area = el('div', { className: 'felt-area' }, el('div', { className: 'mark', textContent: 'ДУРАК' }), deck,
+    g.discard ? el('div', { className: 'discard' }, back(), back()) : null,
+    el('div', { id: 'table' }, pairs, slot));
+
+  let status;
+  if (g.over) status = 'Партия окончена';
+  else if (g.me === g.defender) status = g.taking ? 'Берём' : g.table.length ? 'Отбиваемся' : 'На вас ходят';
+  else if (g.taking && m.pass) status = 'Берёт: подкинуть?';
+  else if (m.attack.length) status = g.table.length ? 'Подкидываем' : 'Ваш ход';
+  else status = g.me === g.players.findIndex((p) => p.id === state.you) && !g.hand.length ? 'Вы вышли 🎉' : 'Ждём';
+
+  const action = m.take ? button('Беру', () => send({ type: 'take' }), 'btn gold')
+    : m.pass ? button(g.taking ? 'Пас' : 'Бито', () => send({ type: 'pass' }), 'btn green') : el('span');
+
+  const hand = el('div', { id: 'hand' }, [...g.hand].sort((a, b) => weight(g, a) - weight(g, b)).map((c) => {
+    const usable = m.attack.includes(c) || m.transfer.includes(c) || (m.defend[c] || []).length;
+    return card(c, `${usable ? 'on' : state.active.includes(state.you) ? 'off' : ''} ${selected === c ? 'sel' : ''}`, () => play(c), 'h');
+  }));
+  hand.style.setProperty('--overlap', `-${Math.min(44, Math.max(10, (g.hand.length - 4) * 7))}px`);
+
+  const mine = seat(member(state.you), g.players[g.me], g, g.me);
+  const talk = el('div', { className: 'talk' },
+    el('div', { className: 'em' }, EMOTES.map((e, i) => button(e, () => say(i), ''))),
+    el('div', {}, PHRASES.map((p, i) => button(p, () => say(EMOTES.length + i), ''))));
+
+  const oldHand = document.getElementById('hand'), scrolled = oldHand ? oldHand.scrollLeft : 0;
+  app.replaceChildren(
+    el('div', { className: 'game' },
+      el('div', { className: 'gbar' }, button('🏳', leaveTable, 'flag', { ariaLabel: 'Выйти' }),
+        el('div', { className: 'bank' }, el('div', {}, coin(), money(state.bet * n), el('small', { textContent: 'банк' })),
+          el('div', {}, `${state.deck} ${state.mode === 'perevodnoy' ? '⇄' : '↺'} ${SYM[g.trump]}`, el('small', { textContent: 'колода · козырь' }))),
+        button('❔', () => toast(`Козырь ${SYM[g.trump]}. ${state.throwers === 'all' ? 'Подкидывают все' : 'Подкидывают соседи'}. Первый отбой: не больше 5 карт.`), '', { ariaLabel: 'Правила' })),
+      foes, area,
+      el('div', { className: 'controls' }, el('div', { className: 'status', textContent: status }), action),
+      hand,
+      el('div', { className: 'bottom' }, talk,
+        el('div', { className: `mebox who ${mine.cls}` }, mine.ring, el('span', { className: 'name', textContent: myName() }), el('span', {}, coin(), money(save.chips)), mine.bubble))),
+    g.over && result ? resultDialog(member, g) : '');
+  hand.scrollLeft = scrolled;
+  tick();
+}
+
+function resultDialog(member, g) {
+  const title = { win: 'Победа!', loss: 'Вы дурак', draw: 'Ничья' }[result.result];
+  const sign = (v) => (v > 0 ? '+' : '') + money(v);
+  const canAgain = save.chips >= state.bet && state.members.length > 1;
+  return el('div', { className: 'overlay' }, el('div', { className: 'dialog' },
+    el('div', { className: 'big-icon', textContent: { win: '🏆', loss: '🤡', draw: '🤝' }[result.result] }),
+    el('h2', { textContent: title }),
+    g.fool && g.fool !== state.you ? el('div', { textContent: `Дурак: ${member(g.fool).name}` }) : null,
+    el('p', { className: result.net < 0 ? 'minus' : 'plus' }, coin(), sign(result.net)),
+    el('p', { className: result.rating < 0 ? 'minus' : 'plus', textContent: `Рейтинг ${sign(result.rating)}` }),
+    isHost() ? button('Ещё партию', () => { result = null; send({ type: 'start' }); }, 'btn green wide', { disabled: !canAgain })
+      : el('p', { textContent: 'Создатель может начать ещё одну' }),
+    button('В лобби', leaveTable, 'btn wide')));
+}
+
+function tick() {
+  if (!state || !state.game) return;
+  const part = Math.max(0, Math.min(1, (deadline - Date.now()) / (state.time * 1000)));
+  for (const r of document.querySelectorAll('.ring.run')) {
+    r.style.setProperty('--p', part * 100);
+    r.style.setProperty('--c', part > 0.5 ? '#2ee56b' : part > 0.25 ? '#ffd35c' : '#ff5c77');
+  }
+}
+setInterval(tick, 100);
+
+const linkCode = (params.get('room') || (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '').toUpperCase().slice(0, 6);
+applyTheme();
+home();
+if (/^[A-Z0-9]{6}$/.test(linkCode)) join(linkCode); else scan();
+</script>
+</body>
+</html>
