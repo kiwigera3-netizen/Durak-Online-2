@@ -94,7 +94,7 @@ button:disabled{opacity:.4;cursor:default}
 .bubble{position:absolute;z-index:6;top:4px;left:50%;transform:translateX(-50%);background:#fff;color:#111;border-radius:14px;padding:5px 10px;font-weight:800;white-space:nowrap;box-shadow:0 4px 14px #0008;animation:pop .25s}
 .mebox .bubble{top:-36px;left:auto;right:0;transform:none}
 @keyframes pop{from{scale:.3;opacity:0}}
-.felt-area{position:relative;flex:1;min-height:120px;display:flex;align-items:center;justify-content:center;perspective:900px}
+.felt-area{position:relative;flex:1;min-height:120px;display:flex;align-items:center;justify-content:center;}
 .mark{position:absolute;font-size:44px;font-weight:900;letter-spacing:8px;color:#0002;pointer-events:none}
 .deck{position:absolute;left:6px;top:50%;margin-top:-52px;width:86px;height:104px}
 .deck .card{position:absolute;top:10px;left:22px;rotate:90deg}
@@ -103,7 +103,7 @@ button:disabled{opacity:.4;cursor:default}
 .deck .suit{position:absolute;top:30px;left:24px;font-size:36px}
 .discard{position:absolute;right:-26px;top:50%;margin-top:-34px}
 .discard .back{position:absolute;right:0;rotate:12deg}.discard .back+.back{rotate:-9deg;top:8px}
-#table{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:10px 14px;margin-left:44px;width:min(100% - 130px,280px);transform:rotateX(14deg)}
+#table{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:10px 14px;margin-left:44px;width:min(100% - 130px,280px)}
 .pair{position:relative;width:70px;height:98px}
 .pair .card{position:absolute;top:0;left:0}.pair .card+.card{top:16px;left:14px;rotate:9deg}
 .slot{width:62px;height:90px;border-radius:9px;border:3px solid #2ee56b;font-size:30px;color:#fff}
@@ -160,10 +160,8 @@ button:disabled{opacity:.4;cursor:default}
 .btn{box-shadow:inset 0 1px 0 #ffffff44,0 4px 10px #0005;border:1px solid #ffffff22}
 .opts button{border:1px solid var(--line);background:linear-gradient(#18388a,#0f2766)}
 /* стол */
-.game{background:radial-gradient(90% 55% at 50% 52%,var(--felt-a) 0,var(--felt-b) 78%,#020a07 100%)}
-.felt-area::before{content:'';position:absolute;inset:6px 8px;border-radius:50% / 42%;border:3px solid #ffffff14;box-shadow:inset 0 0 40px #0007,0 0 0 6px #0003,0 0 0 8px #ffffff0a;pointer-events:none}
-.felt-area::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 40%,#0006 100%),repeating-linear-gradient(45deg,#ffffff05 0 2px,transparent 2px 5px);pointer-events:none}
-.mark{color:#ffffff0d;font-size:50px;letter-spacing:10px;text-shadow:0 2px 0 #0004}
+.game{background:radial-gradient(120% 60% at 50% 55%,var(--felt-a),var(--felt-b))}
+.mark{color:#ffffff10;font-size:46px;letter-spacing:10px}
 .gbar{background:linear-gradient(#0b1840,#07122f);border-bottom:1px solid var(--line)}
 .bank{background:#040b1e;border:1px solid var(--line);box-shadow:inset 0 2px 8px #000a}
 .foes{background:linear-gradient(#07122f 40%,transparent)}
@@ -208,7 +206,6 @@ button:disabled{opacity:.4;cursor:default}
 .btn.green:not(:disabled){animation:nudge 2.4s ease-in-out infinite}
 @keyframes nudge{0%,88%,100%{transform:none}92%{transform:scale(1.06)}96%{transform:scale(.98)}}
 /* стол */
-.felt-area{animation:breathe 7s ease-in-out infinite}
 @keyframes breathe{50%{filter:brightness(1.1)}}
 .fresh-game .mark{animation:markin 1.2s ease-out both}@keyframes markin{from{opacity:0;letter-spacing:30px}}
 .ring.run{animation:turn 1.4s ease-in-out infinite}
@@ -242,7 +239,7 @@ button:disabled{opacity:.4;cursor:default}
 @keyframes trophy{from{transform:scale(0) rotate(-200deg)}60%{transform:scale(1.35) rotate(12deg)}}
 .dialog.win .big-icon{filter:drop-shadow(0 0 16px #ffd35c)}
 .dialog.loss .big-icon{animation:wob 1.6s ease-in-out .5s infinite}@keyframes wob{25%{rotate:-10deg}75%{rotate:10deg}}
-.dialog p{animation:rise .5s ease-out .5s both}
+.dialog.win p,.dialog.loss p,.dialog.draw p{animation:rise .5s ease-out .5s both}
 .shine{position:absolute;inset:-60%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 8%,#ffe48a55 10%,transparent 12% 20%,#ffe48a55 22%,transparent 24% 33%,#ffe48a55 35%,transparent 37% 50%,#ffe48a55 52%,transparent 54% 66%,#ffe48a55 68%,transparent 70% 82%,#ffe48a55 84%,transparent 86%);animation:rays 9s linear infinite;mask:radial-gradient(circle,#000 10%,transparent 62%)}
 @keyframes rays{to{rotate:360deg}}
 /* новый ранг */
@@ -383,6 +380,44 @@ button:disabled{opacity:.4;cursor:default}
 .bd.got span{animation:float 3s ease-in-out infinite}
 .faces button{border:1px solid var(--line)}
 .faces button.on{box-shadow:0 0 0 3px #2ee56b,0 0 16px #2ee56b88;transform:scale(1.08)}
+
+/* ===== Перетаскивание ===== */
+#hand .card{touch-action:none;-webkit-touch-callout:none;cursor:grab}
+.dragghost{position:fixed;z-index:90;pointer-events:none;margin:0!important;translate:none!important;rotate:none!important;scale:none!important;transform:scale(1.14) rotate(-5deg);box-shadow:0 18px 30px #000a,0 0 0 3px #ffd35c,0 0 26px #ffd35caa!important;transition:none!important;animation:none!important}
+.dragghost.snap{transition:left .22s cubic-bezier(.2,.8,.3,1),top .22s cubic-bezier(.2,.8,.3,1),transform .22s!important}
+#hand .card.dragging{opacity:.22;filter:grayscale(.6)}
+.felt-area.zone-on{outline:3px dashed #ffffff66;outline-offset:-10px;border-radius:22px;background:#ffffff0d}
+.felt-area.zone-hot{outline-color:#2ee56b;background:#2ee56b22;box-shadow:inset 0 0 40px #2ee56b44}
+.hint-pill{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;padding:6px 14px;border-radius:99px;background:#000b;border:1px solid #ffffff44;font-weight:800;font-size:13px;white-space:nowrap;pointer-events:none;animation:statusin .25s cubic-bezier(.2,1.4,.4,1)}
+.pair.drop-ok .card:first-child{outline:3px solid #2ee56b;outline-offset:2px;box-shadow:0 0 22px #2ee56bcc;animation:pulse .9s ease-in-out infinite}
+.pair.drop-hot .card:first-child{outline-color:#fff;outline-width:4px;box-shadow:0 0 0 6px #2ee56b88,0 0 34px #2ee56b;scale:1.08}
+.pair::after{content:'';position:absolute;inset:-12px;pointer-events:none}
+.pair.drop-ok::before{content:'бить';position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:11px;font-weight:900;color:#2ee56b;text-shadow:0 1px 3px #000}
+.game.dragging .controls{opacity:.4}
+
+/* ===== Колесо, звук, мелочи v4 ===== */
+.scroll{padding-bottom:40px}
+.wheelbar{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;margin-bottom:10px;border-radius:18px;background:linear-gradient(120deg,#2a1b6e,#10163f);border:1px solid #ffffff2a;box-shadow:0 8px 18px #0005;position:relative}
+.wheelbar.hot{background:linear-gradient(120deg,#6a2cff,#c0267a);border-color:#ffd35c;box-shadow:0 8px 26px #c0267a66}
+.wheelbar .wicon{font-size:34px}.wheelbar.hot .wicon{animation:spin 4s linear infinite}
+.wheelbar b{display:block}.wheelbar small{display:block;opacity:.8;font-size:12px}
+.grow{flex:1;min-width:0}
+.wrap{position:relative;width:280px;height:280px;margin:18px auto 14px}
+.wdisc{position:absolute;inset:0;border-radius:50%;border:8px solid #ffd35c;box-shadow:0 0 0 4px #0008,0 14px 34px #000a,inset 0 0 30px #0006}
+.wlabel{position:absolute;left:50%;top:50%;width:0;height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;text-shadow:0 2px 3px #000a}
+.wlabel b{display:block;white-space:nowrap;transform:translate(-50%,0)}.wlabel small{position:absolute;left:-8px;top:-24px;font-size:14px}
+.wpointer{position:absolute;left:50%;top:-18px;translate:-50% 0;z-index:3;font-size:34px;color:#ff3b4e;text-shadow:0 3px 0 #fff,0 0 12px #ff3b4e}
+.whub{position:absolute;left:50%;top:50%;translate:-50% -50%;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;background:radial-gradient(circle,#fff3b0,#e0a020);border:4px solid #fff;z-index:2;box-shadow:0 4px 12px #000a}
+.wstatus{text-align:center;font-weight:800;margin:6px 0 12px;min-height:22px;opacity:.85}
+.wstatus.won{color:var(--gold);font-size:19px;opacity:1;animation:bump .6s}
+.btn.big{padding:15px;font-size:18px}
+.toggle{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:16px;background:var(--glass),#0a1740;border:1px solid var(--line);margin-bottom:6px}
+.toggle>span{font-size:26px}.toggle small{display:block;opacity:.6}
+.sw{position:relative;width:46px;height:26px;border-radius:99px;background:#ffffff22;transition:background .25s;flex:none}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+.sw.on{background:#2ee56b}.sw.on::after{transform:translateX(20px)}
+.askbox{position:fixed;z-index:70}
+@media (max-width:340px){.bank{font-size:12px}.gbar{gap:5px;padding:6px}.gbar button{width:38px}.badge{left:calc(50% + 10px);font-size:11px;min-width:18px}.btxt h1{font-size:20px}}
 </style>
 </head>
 <body>
@@ -625,7 +660,7 @@ async function api(path, body, ms = 45000) {
 function leaveNetwork() {
   session++;
   if (stream) stream.close();
-  stream = null; token = roomCode = ''; state = selected = result = null;
+  stream = null; token = roomCode = ''; state = selected = result = null; rankUp = null; drag = null; pend = null;
   seen = new Set(); emotes = {};
 }
 
@@ -706,7 +741,7 @@ function snap() {
   const m = new Map();
   for (const n of document.querySelectorAll('[data-cid]')) {
     const r = n.getBoundingClientRect();
-    if (r.width) m.set(n.dataset.cid, { r, where: n.closest('#hand') ? 'hand' : 'table', node: n.cloneNode(true) });
+    if (r.width) m.set(n.dataset.cid, { r: lastDrop && lastDrop.c === n.dataset.cid && Date.now() - lastDrop.t < 3000 && n.closest('#hand') ? lastDrop.r : r, where: n.closest('#hand') ? 'hand' : 'table', node: n.cloneNode(true) });
   }
   return m;
 }
@@ -850,6 +885,7 @@ function rankUpView() {
     el('div', { className: 'btns' }, button(claimed || !r.reward ? 'Круто!' : 'Забрать награду', (ev) => {
       if (!claimed && r.reward) { const n = claimRank(save, i); persist(); if (n) { burstAt(ev.currentTarget, 18); toast(`+${money(n)} фишек`); } buzz('medium'); setTimeout(done, 350); } else done();
     }, 'btn gold wide'))));
+  sfx.rank();
   setTimeout(() => { confetti(box); const c = box.querySelector('.count'); if (c && !claimed) countUp(c, 0, r.reward, 1200); buzz('heavy'); }, 650);
   return box;
 }
@@ -906,16 +942,19 @@ const say = (i) => send({ type: 'emote', i });
 
 function leaveTable() {
   const running = state && state.game && !state.game.over;
-  if (running && !confirm('Выйти из партии? Ставка сгорит.')) return;
-  if (running) { abortGame(save, { leftByMe: true }); persist(); }
-  if (token) api('/api/action', { token, room: roomCode, action: { type: 'leave' } }, 8000).catch(() => {});
-  goHome();
+  const leave = () => {
+    if (running) { abortGame(save, { leftByMe: true }); persist(); }
+    if (token) api('/api/action', { token, room: roomCode, action: { type: 'leave' } }, 8000).catch(() => {});
+    goHome();
+  };
+  if (running) return askConfirm('Выйти из партии? Ставка сгорит, рейтинг упадёт.', 'Выйти', leave);
+  leave();
 }
 
 // ───── Экраны ─────
 function flagAnim() { app.dataset.anim = '1'; clearTimeout(flagAnim.t); flagAnim.t = setTimeout(() => delete app.dataset.anim, 800); }
 function goHome() { leaveNetwork(); view = 'home'; flagAnim(); home(); scan(); }
-function open(name) { stopScout(); view = name; flagAnim(); ({ home: () => { home(); scan(); }, ranks, tasks, shop, profile })[name](); }
+function open(name) { stopScout(); view = name; flagAnim(); ({ home: () => { home(); scan(); }, ranks, tasks, shop, profile, wheel })[name](); }
 
 function nav() {
   const items = [['shop', '🛒', 'Магазин'], ['tasks', '📋', 'Задания'], ['home', '🃏', 'Играть'], ['ranks', '🏆', 'Ранги'], ['profile', '👤', 'Профиль']];
@@ -998,6 +1037,10 @@ function home() {
       el('button', { className: 'q q2', onclick: () => open('ranks') }, el('span', { textContent: '👑' }), el('b', { textContent: 'Ранги' }), el('small', { textContent: 'награды' })),
       el('button', { className: 'q q3', onclick: () => open('shop') }, el('span', { textContent: '🛍' }), el('b', { textContent: 'Магазин' }), el('small', { textContent: 'рубашки, столы' })),
       el('button', { className: 'q q4', onclick: () => startBot() }, el('span', { textContent: '🤖' }), el('b', { textContent: 'С ботом' }), el('small', { textContent: 'тренировка' }))),
+    el('button', { className: `wheelbar ${save.wheelDay !== today() ? 'hot' : ''}`, onclick: () => open('wheel') },
+      el('span', { className: 'wicon', textContent: '🎡' }),
+      el('div', { className: 'grow' }, el('b', { textContent: 'Колесо удачи' }), el('small', { textContent: save.wheelDay !== today() ? 'Бесплатный оборот готов — до 2 000 фишек' : `Следующий через ${untilMidnight()}` })),
+      save.wheelDay !== today() ? el('i', { className: 'pin' }) : el('span', { textContent: '›', style: 'font-size:26px;opacity:.5' })),
     el('div', { className: 'stats3' },
       el('div', {}, el('b', { textContent: save.games }), 'партий'),
       el('div', {}, el('b', { textContent: winrate + '%' }), 'побед'),
@@ -1083,7 +1126,7 @@ function ranks() {
         el('small', { textContent: `${r.at} очков` }),
         r.reward ? el('span', { className: 'gift' }, coin(), rewardText(r)) : el('small', { textContent: 'Стартовый ранг' })),
       !r.reward ? null : got ? el('span', { className: 'ok', textContent: '✓' })
-        : button(reached ? 'Забрать' : '', (ev) => { const n = claimRank(save, i); persist(); if (n) { burstAt(ev.currentTarget, 16); buzz('medium'); toast(`+${money(n)} фишек`); } setTimeout(ranks, n ? 450 : 0); }, 'btn green', { disabled: !reached, hidden: !reached }));
+        : button(reached ? 'Забрать' : '', (ev) => { const n = claimRank(save, i); persist(); if (n) { burstAt(ev.currentTarget, 16); buzz('medium'); sfx.coin(); toast(`+${money(n)} фишек`); } setTimeout(ranks, n ? 450 : 0); }, 'btn green', { disabled: !reached, hidden: !reached }));
   }));
   page('Ранги', hero, ladder);
   const now = ladder.querySelector('.step.now'); if (now) setTimeout(() => now.scrollIntoView({ block: 'center', behavior: 'smooth' }), 400);
@@ -1098,7 +1141,7 @@ function tasks() {
     el('div', { className: 'cicon', textContent: ready ? '🎁' : '📦' }),
     el('div', { className: 'grow' }, el('b', { textContent: ready ? 'Бонус дня' : 'Бонус получен' }),
       el('small', { textContent: ready ? `+${DAILY} фишек ждут вас` : `Следующий через ${untilMidnight()}` })),
-    ready ? button('Забрать', (ev) => { const n = claimDaily(save); persist(); if (n) { burstAt(ev.currentTarget, 20); buzz('medium'); toast(`+${n} фишек`); } setTimeout(tasks, n ? 450 : 0); }, 'btn gold') : el('span', { className: 'ok', textContent: '✓' }));
+    ready ? button('Забрать', (ev) => { const n = claimDaily(save); persist(); if (n) { burstAt(ev.currentTarget, 20); buzz('medium'); sfx.coin(); toast(`+${n} фишек`); } setTimeout(tasks, n ? 450 : 0); }, 'btn gold') : el('span', { className: 'ok', textContent: '✓' }));
   page('Задания', chest,
     el('div', { className: 'title' }, el('span', { textContent: 'Задания дня' }), el('small', { textContent: `${doneCount}/${TASKS.length}` })),
     TASKS.map((t, i) => {
@@ -1109,7 +1152,7 @@ function tasks() {
         el('div', { className: 'grow' }, el('b', { textContent: t.title }), bar,
           el('small', {}, `${have}/${t.goal} · `, coin(), `${t.reward}`)),
         done ? el('span', { className: 'ok', textContent: '✓' })
-          : button('Забрать', (ev) => { const n = claimTask(save, t.id); persist(); if (n) { burstAt(ev.currentTarget, 14); buzz('medium'); toast(`+${n} фишек`); } setTimeout(tasks, n ? 450 : 0); }, 'btn green', { disabled: !can }));
+          : button('Забрать', (ev) => { const n = claimTask(save, t.id); persist(); if (n) { burstAt(ev.currentTarget, 14); buzz('medium'); sfx.coin(); toast(`+${n} фишек`); } setTimeout(tasks, n ? 450 : 0); }, 'btn green', { disabled: !can }));
     }),
     el('p', { className: 'foot', textContent: 'Задания обновляются каждый день.' }));
 }
@@ -1156,6 +1199,10 @@ function profile() {
     el('div', { className: 'stats' }, [['🎮', save.games, 'Партий'], ['📈', rate + '%', 'Побед'], ['🔥', save.best, 'Лучшая серия'],
       ['🏆', save.wins, 'Выиграно'], ['💀', save.losses, 'Проиграно'], ['🤝', save.draws || 0, 'Ничьих']]
       .map(([ic, v, t]) => el('div', {}, el('i', { textContent: ic }), el('b', { textContent: v }), t))),
+    el('div', { className: 'title', textContent: 'Настройки' }),
+    el('button', { className: 'toggle', onclick: () => { save.sound = save.sound === false; persist(); if (save.sound !== false) sfx.pop(); profile(); } },
+      el('span', { textContent: save.sound === false ? '🔇' : '🔊' }), el('div', { className: 'grow' }, el('b', { textContent: 'Звуки игры' }), el('small', { textContent: save.sound === false ? 'Выключены' : 'Включены' })),
+      el('i', { className: 'sw' + (save.sound === false ? '' : ' on') })),
     el('div', { className: 'title', textContent: 'Достижения' }),
     el('div', { className: 'badges' }, badges.map(([ic, t, ok]) => el('div', { className: `bd ${ok ? 'got' : ''}` }, el('span', { textContent: ok ? ic : '🔒' }), el('small', { textContent: t })))),
     el('div', { className: 'title', textContent: 'Ник' }),
@@ -1210,6 +1257,227 @@ function lobby() {
       el('p', { style: 'opacity:.6', textContent: 'Полный стол начинается сам.' })));
 }
 
+
+// ───── Перетаскивание карт ─────
+let drag = null, pend = null, lastDrop = null, dragEndAt = 0, hotRaf = 0;
+const inRect = (r, x, y, pad = 0) => x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad;
+
+// Куда попадёт карта, если отпустить в точке (x, y)
+function dropAt(c, x, y) {
+  const g = state && state.game; if (!g || g.over) return null;
+  const m = g.moves, defs = m.defend[c] || [];
+  let best = null, bd = 1e9;
+  for (const t of defs) {
+    const n = document.querySelector(`.pair[data-t="${t}"]`); if (!n) continue;
+    const r = n.getBoundingClientRect();
+    if (inRect(r, x, y, 14)) { const d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)); if (d < bd) { bd = d; best = t; } }
+  }
+  if (best !== null) return { type: 'defend', card: c, target: best };
+  const area = document.querySelector('.felt-area');
+  if (area && inRect(area.getBoundingClientRect(), x, y, 6)) {
+    if (m.transfer.includes(c)) return { type: 'transfer', card: c };
+    if (m.attack.includes(c)) return { type: 'attack', card: c };
+    if (defs.length === 1) return { type: 'defend', card: c, target: defs[0] };
+    if (defs.length) return { type: 'need', card: c };
+  }
+  return null;
+}
+
+function hintFor(c) {
+  const m = state.game.moves, defs = m.defend[c] || [];
+  if (m.transfer.includes(c) && defs.length) return '⇄ Мимо карт — перевести';
+  if (m.transfer.includes(c)) return '⇄ Бросьте на стол — перевести';
+  if (m.attack.includes(c)) return state.game.table.length ? '⬆ Бросьте на стол — подкинуть' : '⬆ Бросьте на стол — ход';
+  if (defs.length > 1) return 'Бросьте на карту, которую бьёте';
+  return 'Бросьте на карту';
+}
+
+// Подсветка зон под текущую карту (вызывается и после перерисовки)
+function applyDragUI() {
+  for (const n of document.querySelectorAll('.hint-pill')) n.remove();
+  for (const n of document.querySelectorAll('.drop-ok,.drop-hot,.zone-on,.zone-hot,.dragging')) n.classList.remove('drop-ok', 'drop-hot', 'zone-on', 'zone-hot', 'dragging');
+  const g = state && state.game, game = document.querySelector('.game');
+  if (game) game.classList.toggle('dragging', !!(drag && drag.started));
+  const c = drag && drag.started ? drag.c : pend && pend.until > Date.now() ? pend.c : null;
+  if (!c || !g) return;
+  const hand = document.querySelector(`#hand .card[data-cid="${c}"]`); if (hand) hand.classList.add('dragging');
+  if (!(drag && drag.started)) return;
+  const m = g.moves, defs = m.defend[c] || [];
+  for (const t of defs) { const n = document.querySelector(`.pair[data-t="${t}"]`); if (n) n.classList.add('drop-ok'); }
+  const area = document.querySelector('.felt-area');
+  if (area && (m.transfer.includes(c) || m.attack.includes(c) || defs.length)) {
+    if (m.transfer.includes(c) || m.attack.includes(c)) area.classList.add('zone-on');
+    area.append(el('div', { className: 'hint-pill', textContent: hintFor(c) }));
+  }
+  const d = dropAt(c, drag.x, drag.y);
+  if (d && d.type === 'defend') { const n = document.querySelector(`.pair[data-t="${d.target}"]`); if (n) n.classList.add('drop-hot'); }
+  else if (d && (d.type === 'transfer' || d.type === 'attack') && area) area.classList.add('zone-hot');
+}
+
+function dragMove(ev) {
+  if (!drag || ev.pointerId !== drag.id) return;
+  drag.x = ev.clientX; drag.y = ev.clientY;
+  if (!drag.started) {
+    if (Math.hypot(drag.x - drag.x0, drag.y - drag.y0) < 8) return;
+    if (!state || !state.game) { drag = null; return; }
+    drag.started = true; selected = null;
+    const r = drag.node.getBoundingClientRect(); drag.r = r;
+    const g = drag.node.cloneNode(true);
+    g.className = g.className.replace(/\b(on|off|sel|new|lands|target|dragging)\b/g, '') + ' dragghost';
+    Object.assign(g.style, { width: r.width + 'px', height: r.height + 'px', left: r.left + 'px', top: r.top + 'px', visibility: 'visible' });
+    document.body.append(g); drag.ghost = g;
+    drag.ox = drag.x0 - r.left; drag.oy = drag.y0 - r.top;
+    try { document.body.setPointerCapture(drag.id); } catch {}
+    buzz('light');
+  }
+  drag.ghost.style.left = drag.x - drag.ox + 'px'; drag.ghost.style.top = drag.y - drag.oy + 'px';
+  if (!hotRaf) hotRaf = requestAnimationFrame(() => { hotRaf = 0; applyDragUI(); });
+  ev.preventDefault();
+}
+
+function dragEnd(ev, cancel) {
+  if (!drag || (ev && ev.pointerId !== drag.id)) return;
+  const d = drag; drag = null;
+  try { document.body.releasePointerCapture(d.id); } catch {}
+  if (!d.started) return;
+  dragEndAt = Date.now();
+  const act = cancel ? null : dropAt(d.c, d.x, d.y);
+  const gr = d.ghost.getBoundingClientRect();
+  if (act && act.type !== 'need') {
+    lastDrop = { c: d.c, r: gr, t: Date.now() };
+    pend = { c: d.c, until: Date.now() + 1500 };
+    d.ghost.remove(); applyDragUI();
+    setTimeout(applyDragUI, 1600);
+    send(act); buzz('medium');
+  } else {
+    if (act && act.type === 'need') toast('Бросьте карту на ту, которую хотите побить');
+    d.ghost.classList.add('snap'); d.ghost.style.left = d.r.left + 'px'; d.ghost.style.top = d.r.top + 'px'; d.ghost.style.transform = 'none';
+    setTimeout(() => { d.ghost.remove(); applyDragUI(); }, 240);
+    applyDragUI();
+  }
+}
+
+document.addEventListener('pointerdown', (ev) => {
+  const n = ev.target.closest && ev.target.closest('#hand .card');
+  if (!n || ev.button > 0 || drag || !state || !state.game || state.game.over) return;
+  const c = n.dataset.cid, m = state.game.moves;
+  if (!c || !(m.attack.includes(c) || m.transfer.includes(c) || (m.defend[c] || []).length)) return;
+  drag = { c, id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, x: ev.clientX, y: ev.clientY, started: false, node: n };
+});
+document.addEventListener('pointermove', dragMove, { passive: false });
+document.addEventListener('pointerup', (ev) => dragEnd(ev, false));
+document.addEventListener('pointercancel', (ev) => dragEnd(ev, true));
+document.addEventListener('click', (ev) => { if (Date.now() - dragEndAt < 350) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+document.addEventListener('contextmenu', (ev) => { if (ev.target.closest && ev.target.closest('#hand')) ev.preventDefault(); });
+let resizeT = 0;
+window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (state && state.game && !drag) render(); }, 150); });
+
+
+// ───── Звуки (синтез, без файлов) ─────
+const sfx = (() => {
+  let ctx = null;
+  const ensure = () => {
+    if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { return null; } }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  };
+  const on = () => save.sound !== false && !REDUCED_AUDIO;
+  const tone = (f, t0, dur, type = 'sine', vol = 0.13, to = 0) => {
+    const c = ensure(); if (!c) return;
+    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + t0;
+    o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+  };
+  const hiss = (t0, dur, vol, freq) => {
+    const c = ensure(); if (!c) return;
+    const n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime + t0;
+    src.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 0.9; g.gain.value = vol;
+    src.connect(f).connect(g).connect(c.destination); src.start(t);
+  };
+  const play = (fn) => (...a) => { if (on()) try { fn(...a); } catch {} };
+  return {
+    unlock: () => { ensure(); },
+    card: play(() => { hiss(0, 0.07, 0.5, 2400); tone(180, 0, 0.05, 'triangle', 0.08, 90); }),
+    deal: play((n = 4) => { for (let i = 0; i < n; i++) { hiss(i * 0.09, 0.05, 0.35, 2800); } }),
+    sweep: play(() => { hiss(0, 0.28, 0.4, 1200); tone(140, 0, 0.2, 'sine', 0.06, 70); }),
+    turn: play(() => { tone(660, 0, 0.12, 'sine', 0.09); tone(990, 0.09, 0.16, 'sine', 0.08); }),
+    coin: play(() => { tone(1320, 0, 0.09, 'square', 0.05); tone(1760, 0.07, 0.18, 'square', 0.05); }),
+    tick: play(() => tone(900, 0, 0.03, 'square', 0.04)),
+    win: play(() => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.25, 'triangle', 0.12))),
+    lose: play(() => [392, 330, 262].forEach((f, i) => tone(f, i * 0.16, 0.3, 'sawtooth', 0.06))),
+    rank: play(() => [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, i * 0.09, 0.4, 'triangle', 0.12))),
+    pop: play(() => tone(520, 0, 0.1, 'sine', 0.1, 900)),
+  };
+})();
+const REDUCED_AUDIO = false;
+document.addEventListener('pointerdown', () => sfx.unlock(), { once: true, passive: true });
+
+// Звук по разнице состояний
+function soundDiff(old, cur) {
+  const g = cur && cur.game; if (!g) return;
+  if (!old || !old.game || old.gid !== cur.gid) { sfx.deal(Math.min(6, g.hand.length)); return; }
+  const o = old.game;
+  if (g.table.length > o.table.length) sfx.card();
+  else if (g.table.some((x, i) => x.d && o.table[i] && !o.table[i].d)) sfx.card();
+  if (o.table.length && !g.table.length) { if (g.discard > o.discard) sfx.sweep(); else sfx.deal(2); }
+  const meNow = cur.active.includes(cur.you), meBefore = old.active.includes(old.you) && old.gid === cur.gid;
+  if (meNow && !meBefore && !g.over) sfx.turn();
+  if (g.over && !o.over) setTimeout(() => (result && result.result === 'win' ? sfx.win() : result && result.result === 'loss' ? sfx.lose() : sfx.pop()), 350);
+}
+
+// ───── Своё окно подтверждения (системное confirm в Telegram бывает глухим) ─────
+function askConfirm(text, yesLabel, onYes) {
+  const close = () => box.remove();
+  const box = el('div', { className: 'overlay askbox' }, el('div', { className: 'dialog' },
+    el('h2', { textContent: 'Подтвердите' }), el('p', { textContent: text }),
+    button(yesLabel, () => { close(); onYes(); }, 'btn gold wide'),
+    button('Остаться', close, 'btn wide')));
+  document.body.append(box);
+}
+
+// ───── Колесо удачи ─────
+const WHEEL = [100, 250, 150, 500, 200, 1000, 300, 2000];
+const WHEEL_COLORS = ['#7b8cff', '#2ec46b', '#e0405a', '#ffb300', '#2e9bff', '#a35cff', '#ff7a3d', '#12c4b0'];
+let spinning = false, wheelAngle = 0;
+function wheel() {
+  const ready = save.wheelDay !== today();
+  const seg = 360 / WHEEL.length;
+  const disc = el('div', { className: 'wdisc' }, WHEEL.map((v, i) => {
+    const l = el('span', { className: 'wlabel' }, el('b', { textContent: v >= 1000 ? v / 1000 + 'K' : v }), el('small', { textContent: '🪙' }));
+    l.style.transform = `rotate(${i * seg + seg / 2}deg) translateY(-104px)`;
+    return l;
+  }));
+  disc.style.transform = `rotate(${wheelAngle}deg)`;
+  disc.style.background = `conic-gradient(${WHEEL_COLORS.map((c, i) => `${c} ${i * seg}deg ${(i + 1) * seg}deg`).join(',')})`;
+  const status = el('div', { className: 'wstatus', textContent: ready ? 'Один бесплатный оборот в день' : `Следующий оборот через ${untilMidnight()}` });
+  const go = button(ready ? 'Крутить!' : 'Приходите завтра', () => {
+    if (spinning || save.wheelDay === today()) return;
+    spinning = true; go.disabled = true;
+    const i = Math.floor(Math.random() * WHEEL.length), prize = WHEEL[i];
+    save.wheelDay = today(); save.chips += prize; persist();
+    const jitter = (Math.random() - 0.5) * (seg * 0.7);
+    const angle = wheelAngle + 360 * 6 + ((360 - wheelAngle % 360) % 360) - (i * seg + seg / 2) + jitter;
+    wheelAngle = angle % 360;
+    disc.style.transition = 'transform 5.2s cubic-bezier(.12,.7,.08,1)';
+    requestAnimationFrame(() => { disc.style.transform = `rotate(${angle}deg)`; });
+    let n = 0; const tk = setInterval(() => { if (++n > 26) clearInterval(tk); else sfx.tick(); }, 150 + n * 6);
+    setTimeout(() => {
+      clearInterval(tk); spinning = false; buzz('heavy'); sfx.coin();
+      status.textContent = `Выигрыш: +${money(prize)} фишек!`; status.classList.add('won');
+      burstAt(disc, 26); toast(`+${money(prize)} фишек`);
+      setTimeout(() => { if (view === 'wheel') wheel(); }, 1600);
+    }, 5400);
+  }, 'btn gold wide big', { disabled: !ready });
+  page('Колесо удачи',
+    el('div', { className: 'wrap' }, el('div', { className: 'wpointer', textContent: '▼' }), disc, el('div', { className: 'whub', textContent: '🎡' })),
+    status, go,
+    button('‹ В лобби', () => open('home'), 'btn wide'),
+    el('p', { className: 'foot', textContent: 'Фишки только игровые: их нельзя купить за деньги или вывести.' }));
+}
+
 function play(c) {
   const m = state.game.moves;
   if (m.attack.includes(c)) return send({ type: 'attack', card: c });
@@ -1246,7 +1514,7 @@ function render() {
       : el('span', { className: 'suit', textContent: SYM[g.trump] }));
   const pairs = g.table.map((pair, t) => {
     const can = selected && (m.defend[selected] || []).includes(t);
-    return el('div', { className: 'pair' },
+    return el('div', { className: 'pair', 'data-t': t },
       card(pair.a, can ? 'target' : '', can ? () => send({ type: 'defend', card: selected, target: t }) : null, 't'),
       pair.d ? card(pair.d, '', null, 't') : null);
   });
@@ -1290,6 +1558,7 @@ function render() {
       el('div', { className: 'gbar' }, button('🏳', leaveTable, 'flag', { ariaLabel: 'Выйти' }),
         el('div', { className: 'bank' }, el('div', {}, coin(), money(state.bet * n), el('small', { textContent: 'банк' })),
           el('div', {}, `${state.deck} ${state.mode === 'perevodnoy' ? '⇄' : '↺'} ${SYM[g.trump]}`, el('small', { textContent: 'колода · козырь' }))),
+        button(save.sound === false ? '🔇' : '🔊', (ev) => { save.sound = save.sound === false; persist(); ev.currentTarget.textContent = save.sound === false ? '🔇' : '🔊'; if (save.sound !== false) sfx.pop(); }, '', { ariaLabel: 'Звук' }),
         button('❔', () => toast(`Козырь ${SYM[g.trump]}. ${state.throwers === 'all' ? 'Подкидывают все' : 'Подкидывают соседи'}. Первый отбой: не больше 5 карт.`), '', { ariaLabel: 'Правила' })),
       foes, area,
       el('div', { className: 'controls' }, el('div', { className: 'status' + stIn, textContent: status }), action),
@@ -1302,6 +1571,8 @@ function render() {
   tick();
   renderedState = state;
   animateAfter(before, prev);
+  applyDragUI();
+  soundDiff(prev, state);
   if (freshGame) {
     lastGid = state.gid;
     const me = document.querySelector('.mebox .ring'), bank = document.querySelector('.bank');
@@ -1345,5 +1616,3 @@ if (/^[A-Z0-9]{6}$/.test(linkCode)) join(linkCode); else scan();
 </script>
 </body>
 </html>
- 
-
