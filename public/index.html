@@ -1,4 +1,3 @@
-<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -147,6 +146,243 @@ button:disabled{opacity:.4;cursor:default}
  .card{width:52px;height:76px}.pair{width:58px;height:84px}.card i{font-size:28px}.card i.court{left:22px;top:22px;font-size:22px}
  .back{width:44px;height:66px}.slot{width:52px;height:76px}.talk .em{display:none}.felt-area{min-height:96px}
 }
+
+/* ===== Дизайн v3 ===== */
+:root{--gold:#ffd35c;--glass:linear-gradient(160deg,#ffffff14,#ffffff05);--line:#ffffff1f}
+#app{background:radial-gradient(80% 40% at 50% 0,#3a2f66 0,#14183a 45%,#050a1c 80%);overflow:clip}
+.card-box,.hero+*{backdrop-filter:blur(6px)}
+.card-box{background:var(--glass),#0a1740;border:1px solid var(--line);box-shadow:0 10px 30px #0006,inset 0 1px 0 #ffffff14}
+.nav{background:linear-gradient(#0c1a52,#07102f);box-shadow:0 -8px 24px #0008}
+.nav button.on span{filter:drop-shadow(0 0 8px #7aa5ff)}
+.t1,.t2,.t3{box-shadow:0 8px 18px #0006,inset 0 1px 0 #ffffff55;border:1px solid #ffffff2a}
+.go{background:linear-gradient(#35ff78,#07962f 60%,#067a27);box-shadow:0 8px 24px #12e04f55,inset 0 2px 0 #ffffff66,inset 0 -3px 0 #0003;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 8px 34px #12e04f99,inset 0 2px 0 #ffffff66,inset 0 -3px 0 #0003}}
+.btn{box-shadow:inset 0 1px 0 #ffffff44,0 4px 10px #0005;border:1px solid #ffffff22}
+.opts button{border:1px solid var(--line);background:linear-gradient(#18388a,#0f2766)}
+/* стол */
+.game{background:radial-gradient(90% 55% at 50% 52%,var(--felt-a) 0,var(--felt-b) 78%,#020a07 100%)}
+.felt-area::before{content:'';position:absolute;inset:6px 8px;border-radius:50% / 42%;border:3px solid #ffffff14;box-shadow:inset 0 0 40px #0007,0 0 0 6px #0003,0 0 0 8px #ffffff0a;pointer-events:none}
+.felt-area::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 40%,#0006 100%),repeating-linear-gradient(45deg,#ffffff05 0 2px,transparent 2px 5px);pointer-events:none}
+.mark{color:#ffffff0d;font-size:50px;letter-spacing:10px;text-shadow:0 2px 0 #0004}
+.gbar{background:linear-gradient(#0b1840,#07122f);border-bottom:1px solid var(--line)}
+.bank{background:#040b1e;border:1px solid var(--line);box-shadow:inset 0 2px 8px #000a}
+.foes{background:linear-gradient(#07122f 40%,transparent)}
+.status{background:#000b;border:1px solid #ffd35c55;box-shadow:0 0 14px #ffd35c22}
+.bottom{background:linear-gradient(#07102a,#040a1c);border-top:1px solid var(--line)}
+/* карты */
+.card{border-radius:10px;border:1px solid #0003;background:linear-gradient(160deg,#fff 0,#fbfbfe 55%,#e6e7f0 100%);box-shadow:0 6px 14px #0009,inset 0 0 0 2px #fff}
+.card::before{content:'';position:absolute;inset:3px;border:1px solid #0000000f;border-radius:7px;pointer-events:none}
+.card i{filter:drop-shadow(0 1px 0 #0002)}
+.card i.court{background:linear-gradient(160deg,#ffe9a3,#f3c350);border-color:currentColor;box-shadow:inset 0 0 8px #0003}
+.card.red b{color:#d4122b}.card:not(.red) b{color:#12131f}
+.back{border:3px solid #fff;border-radius:10px;background:
+ radial-gradient(circle at 50% 50%,#ffffff55 0 5px,transparent 6px),
+ repeating-linear-gradient(45deg,var(--back-a) 0 5px,var(--back-b) 5px 10px);
+ box-shadow:0 5px 12px #0009,inset 0 0 0 2px #0004}
+#hand{padding-bottom:8px}
+#hand .card{box-shadow:-4px 0 10px #0007,0 8px 16px #0006;transition:translate .18s cubic-bezier(.2,.8,.3,1.2),box-shadow .18s}
+#hand .card.on{translate:0 -12px;box-shadow:0 0 0 3px var(--gold),0 0 18px #ffd35caa,0 10px 18px #0008}
+#hand .card.sel{translate:0 -20px;box-shadow:0 0 0 4px #2ee56b,0 0 20px #2ee56baa,0 12px 18px #0008}
+#hand .card.off{filter:brightness(.72) saturate(.7)}
+.pair .card{box-shadow:0 8px 16px #000a}
+.slot{background:#ffffff0d;border:3px dashed #2ee56b;box-shadow:0 0 16px #2ee56b55;animation:glow2 1.6s ease-in-out infinite}
+@keyframes glow2{50%{box-shadow:0 0 26px #2ee56bcc}}
+.who.att .name{box-shadow:0 0 10px #ffd35c66}.who.def .name{box-shadow:0 0 10px #ff5c7766}
+.dialog{border:1px solid var(--line);box-shadow:0 20px 60px #000c}
+
+/* ===== Анимации v3 ===== */
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+[data-anim] .scroll{animation:slidein .32s cubic-bezier(.2,.8,.3,1)}
+@keyframes slidein{from{opacity:0;transform:translateY(14px)}}
+[data-anim] .scroll>.card-box,[data-anim] .scroll>.hero,[data-anim] .scroll>.line{animation:rise .42s cubic-bezier(.2,.8,.3,1) both}
+[data-anim] .scroll>:nth-child(2){animation-delay:.05s}[data-anim] .scroll>:nth-child(3){animation-delay:.1s}[data-anim] .scroll>:nth-child(4){animation-delay:.15s}[data-anim] .scroll>:nth-child(5){animation-delay:.2s}[data-anim] .scroll>:nth-child(n+6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.hero .ava{animation:float 3.6s ease-in-out infinite}.hero>*:nth-child(2) .ava{animation-delay:-1.2s}.hero>*:nth-child(3) .coin,.hero .coin{animation:spin 6s linear infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+@keyframes spin{to{rotate:360deg}}
+.rankicon{animation:float 3s ease-in-out infinite}
+.nav button.on span{animation:navpop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes navpop{from{transform:scale(.7)}}
+.dot::after{animation:ping 1.6s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #ff3b4eaa}80%,100%{box-shadow:0 0 0 9px #ff3b4e00}}
+.btn.green:not(:disabled){animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,88%,100%{transform:none}92%{transform:scale(1.06)}96%{transform:scale(.98)}}
+/* стол */
+.felt-area{animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{filter:brightness(1.1)}}
+.fresh-game .mark{animation:markin 1.2s ease-out both}@keyframes markin{from{opacity:0;letter-spacing:30px}}
+.ring.run{animation:turn 1.4s ease-in-out infinite}
+@keyframes turn{50%{transform:scale(1.06)}}
+.ring.run.low{animation:turn .5s ease-in-out infinite}
+.status.in{animation:statusin .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes statusin{from{transform:translateY(8px) scale(.9);opacity:0}}
+.controls .btn.in{animation:btnin .32s cubic-bezier(.2,1.6,.4,1)}
+@keyframes btnin{from{transform:scale(.6);opacity:0}}
+.badge.bump{animation:bump .4s cubic-bezier(.2,1.8,.4,1)}
+@keyframes bump{40%{transform:scale(1.5);background:#ffd35c;color:#222}}
+.fresh-game .deck .card{animation:trumpin .7s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes trumpin{from{opacity:0;transform:translateY(-70px) rotateY(180deg) scale(1.3)}}
+.deck b,.bank b{display:inline-block}
+.deck b.tick{animation:bump .35s}
+#hand .card:active{scale:.96}
+#hand .card.on::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffffaa 50%,transparent 65%);translate:-120% 0;animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%,60%{translate:-120% 0}100%{translate:120% 0}}
+.card.target{animation:pulse .9s ease-in-out infinite}
+@keyframes pulse{50%{outline-offset:-1px}}
+.card.lands{animation:land .32s ease-out}
+@keyframes land{40%{box-shadow:0 0 0 6px #ffffff55,0 8px 16px #000a}}
+.fx{position:fixed;z-index:60;pointer-events:none;margin:0;will-change:transform,opacity}
+.bubble{animation:pop .4s cubic-bezier(.2,1.8,.4,1)!important;font-size:20px}
+/* итог партии */
+.dialog.win{animation:dialogwin .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes dialogwin{from{transform:scale(.4) rotate(-6deg);opacity:0}}
+.dialog.loss{animation:dialogloss .6s ease-out}
+@keyframes dialogloss{0%{transform:translateY(-40px);opacity:0}40%{transform:translateX(-8px)}55%{transform:translateX(8px)}70%{transform:translateX(-4px)}100%{transform:none}}
+.dialog .big-icon{display:inline-block;animation:trophy 1s cubic-bezier(.2,1.6,.4,1) .15s both}
+@keyframes trophy{from{transform:scale(0) rotate(-200deg)}60%{transform:scale(1.35) rotate(12deg)}}
+.dialog.win .big-icon{filter:drop-shadow(0 0 16px #ffd35c)}
+.dialog.loss .big-icon{animation:wob 1.6s ease-in-out .5s infinite}@keyframes wob{25%{rotate:-10deg}75%{rotate:10deg}}
+.dialog p{animation:rise .5s ease-out .5s both}
+.shine{position:absolute;inset:-60%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 8%,#ffe48a55 10%,transparent 12% 20%,#ffe48a55 22%,transparent 24% 33%,#ffe48a55 35%,transparent 37% 50%,#ffe48a55 52%,transparent 54% 66%,#ffe48a55 68%,transparent 70% 82%,#ffe48a55 84%,transparent 86%);animation:rays 9s linear infinite;mask:radial-gradient(circle,#000 10%,transparent 62%)}
+@keyframes rays{to{rotate:360deg}}
+/* новый ранг */
+.rankup{position:absolute;inset:0;z-index:14;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 42%,#3a2a78f5,#07051af2 75%);animation:fadein .35s both;overflow:hidden}
+@keyframes fadein{from{opacity:0}}
+.rankup .ru{position:relative;text-align:center;width:100%;max-width:330px}
+.rankup .ru .shine{inset:-90%}
+.rankup .medal{position:relative;width:150px;height:150px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:78px;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc83d 45%,#a86400);box-shadow:0 0 0 6px #ffffff33,0 0 60px #ffc83dcc,inset 0 -8px 16px #0005;animation:medal 1.1s cubic-bezier(.2,1.5,.35,1) .1s both}
+@keyframes medal{0%{transform:scale(0) rotate(-300deg);opacity:0}70%{transform:scale(1.18) rotate(8deg);opacity:1}100%{transform:none}}
+.rankup .medal span{display:block;animation:iconpop .6s cubic-bezier(.2,1.8,.4,1) .9s both}
+@keyframes iconpop{from{transform:scale(0)}}
+.rankup .wave{position:absolute;left:50%;top:75px;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:4px solid #ffe48a;opacity:0;animation:wave 1.6s ease-out infinite}
+.rankup .wave:nth-of-type(2){animation-delay:.5s}.rankup .wave:nth-of-type(3){animation-delay:1s}
+@keyframes wave{0%{transform:scale(.8);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.rankup small.k{display:block;letter-spacing:5px;font-weight:900;color:#ffe48a;text-transform:uppercase;animation:rise .6s ease-out .7s both}
+.rankup h2{font-size:34px;margin:2px 0 6px;background:linear-gradient(#fff,#ffd35c);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .6s ease-out .85s both}
+.rankup .gift{display:inline-flex;gap:8px;align-items:center;font-weight:900;font-size:22px;padding:8px 18px;border-radius:99px;background:#00000066;border:1px solid #ffd35c88;animation:rise .6s ease-out 1.1s both}
+.rankup .btns{margin-top:18px;animation:rise .6s ease-out 1.3s both}
+.confetti{position:absolute;top:-14px;width:10px;height:16px;border-radius:2px;pointer-events:none;animation:fall linear forwards;z-index:15}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot));opacity:.9}}
+.spark{position:fixed;z-index:70;pointer-events:none;font-size:18px;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(var(--rot));opacity:0}}
+.count{font-variant-numeric:tabular-nums}
+
+/* ===== Лобби v3 ===== */
+.bgsuits{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.scroll>*{position:relative;z-index:1}.scroll>.bgsuits{position:absolute;z-index:0}
+.drift{position:absolute;bottom:-40px;opacity:.12;font-style:normal;animation:drift linear infinite}
+@keyframes drift{to{transform:translateY(-110vh) rotate(360deg)}}
+.me{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}
+.mecard{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:8px 12px 8px 8px;border-radius:18px;background:var(--glass),#0a1740;border:1px solid var(--line);box-shadow:0 8px 20px #0005}
+.mecard .ring.prog{width:58px;height:58px;flex:none;margin:0}.mecard .ring.prog .ava{width:50px;height:50px;font-size:24px;background:linear-gradient(145deg,#2d4bb0,#101e55)}
+.mecard .info{min-width:0;flex:1}.mecard b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.mecard small{display:block;opacity:.75;font-size:11px;white-space:nowrap}.mecard .nx{opacity:.5}
+.xp{height:6px;border-radius:9px;background:#ffffff1a;margin:4px 0 2px;overflow:hidden}
+.xp span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffd35c,#ff8a3d);box-shadow:0 0 10px #ffd35c88;transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.3,1) .3s both}
+@keyframes grow{from{transform:scaleX(0)}}
+.wallet{width:92px;border-radius:18px;background:linear-gradient(160deg,#4b2a00,#1f1100);border:1px solid #ffd35c66;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 8px 20px #0005,inset 0 1px 0 #ffffff22}
+.wallet b{font-size:16px;color:var(--gold)}.wallet small{font-size:10px;opacity:.6}
+.chipicon{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#e0405a 52%,#fff 54% 62%,#e0405a 64%);border:2px dashed #fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;animation:spin 8s linear infinite}
+.banner{position:relative;height:132px;border-radius:22px;overflow:hidden;margin-bottom:10px;background:radial-gradient(120% 140% at 50% 120%,#1a8a56,#0b3d2a 55%,#06211a);border:1px solid #ffffff22;box-shadow:0 12px 30px #0007,inset 0 0 40px #0006}
+.banner::before{content:'';position:absolute;inset:8px;border-radius:50%/60%;border:2px solid #ffffff14}
+.banner::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff22 50%,transparent 60%);translate:-120% 0;animation:shine 5s ease-in-out infinite}
+.fan{position:absolute;left:10px;top:30px;width:130px;height:96px;scale:.9;transform-origin:0 50%}
+.fcard{position:absolute;left:50%;top:16px;width:50px;height:72px;margin-left:-25px;border-radius:8px;background:linear-gradient(160deg,#fff,#e4e6f2);color:#12131f;box-shadow:0 6px 12px #0008;display:flex;flex-direction:column;align-items:center;padding:4px 0;font-weight:900;transform-origin:50% 130%;transform:translateX(var(--x)) rotate(var(--r));animation:sway 4s ease-in-out infinite}
+.fcard.red{color:#d4122b}.fcard b{font-size:16px;line-height:1}.fcard span{font-size:26px;line-height:1.1}
+@keyframes sway{50%{transform:translateX(var(--x)) rotate(calc(var(--r) + 5deg)) translateY(-4px)}}
+.btxt{position:absolute;right:12px;top:0;bottom:0;width:54%;display:flex;flex-direction:column;justify-content:center;text-align:right}
+.btxt h1{margin:0;font-size:23px;line-height:1.05;background:linear-gradient(#fff,#ffd35c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #0006)}
+.btxt small{opacity:.85;margin-top:6px;font-size:12px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}
+.q{position:relative;border-radius:16px;padding:9px 2px 8px;text-align:center;border:1px solid #ffffff2a;box-shadow:0 8px 16px #0005,inset 0 1px 0 #ffffff44;overflow:hidden}
+.q span{display:block;font-size:26px;filter:drop-shadow(0 3px 3px #0006)}.q b{display:block;font-size:12px}.q small{display:block;font-size:9px;opacity:.75}
+.q1{background:linear-gradient(150deg,#ff9a2e,#a8420a)}.q2{background:linear-gradient(150deg,#e0293f,#6d0b18)}.q3{background:linear-gradient(150deg,#7d4dff,#34148a)}.q4{background:linear-gradient(150deg,#17a85b,#07502b)}
+.q.hot span{animation:wiggle 2.2s ease-in-out infinite}
+@keyframes wiggle{0%,70%,100%{rotate:0}75%{rotate:-14deg}80%{rotate:12deg}85%{rotate:-8deg}90%{rotate:6deg}}
+.pin{position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;background:#ff3b4e;animation:ping 1.6s infinite}
+.stats3{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.stats3 div{text-align:center;font-size:10px;color:#9db8ef;padding:7px 0;border-radius:12px;background:#ffffff0a;border:1px solid #ffffff12}
+.stats3 b{display:block;font-size:17px;color:#fff}
+.sub{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.55;font-weight:800;margin:0 0 6px 4px}
+.pchips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 4px 10px}
+.pchip{aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle,var(--c) 0 48%,#fff 50% 56%,var(--c) 58%);border:3px dashed #ffffffcc;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 10px #0007,inset 0 -4px 6px #0005;transition:transform .2s cubic-bezier(.2,1.6,.4,1)}
+.pchip span{font-weight:900;font-size:13px;text-shadow:0 1px 2px #000a}
+.pchip.on{transform:translateY(-6px) scale(1.12);box-shadow:0 0 0 3px #fff,0 0 20px var(--c),0 10px 14px #0008}
+.pchip:disabled{filter:grayscale(1) brightness(.6)}
+.mini{animation:rise .4s cubic-bezier(.2,.8,.3,1) both}
+.tables .mini:hover,.tables .mini:active{transform:scale(.98)}
+
+/* ===== Вкладки v3 ===== */
+.head{background:linear-gradient(#0e1f66,#08133a);border-bottom:1px solid var(--line);box-shadow:0 6px 18px #0006;font-size:22px}
+.head>span:last-child{background:#000a;border:1px solid #ffd35c66;border-radius:99px;padding:3px 12px 3px 8px;font-size:15px;color:var(--gold)}
+.foot{opacity:.5;text-align:center;font-size:12px;margin:14px 0 0}
+.title small{opacity:.7;font-weight:800}
+.ok{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2ee56b;color:#04301a;font-weight:900;flex:none;animation:iconpop .5s cubic-bezier(.2,1.8,.4,1) both}
+/* нижнее меню: «Играть» выступает */
+.nav{align-items:flex-end;padding-top:6px}
+.nav button:nth-child(3){flex:1.15;margin-top:-22px}
+.nav button:nth-child(3) span{width:56px;height:56px;margin:0 auto 2px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;background:radial-gradient(circle at 35% 30%,#59ff8e,#0b9a38);border:3px solid #0a1a52;box-shadow:0 6px 18px #12e04f77,0 0 0 2px #2ee56b88;filter:none;animation:float 3s ease-in-out infinite}
+.nav button:nth-child(3).on span{box-shadow:0 6px 22px #12e04fcc,0 0 0 3px #fff}
+/* ранги */
+.rhero{position:relative;overflow:hidden;text-align:center;padding:22px 14px 16px;border-radius:22px;margin-bottom:14px;background:radial-gradient(120% 120% at 50% 0,#4b2f9a,#150f45 60%);border:1px solid #ffffff2a;box-shadow:0 12px 30px #0007}
+.rhero>*{position:relative}.rhero .shine{position:absolute;inset:-70%}
+.bigmedal{width:104px;height:104px;margin:0 auto 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:54px;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc83d 45%,#a86400);box-shadow:0 0 0 5px #ffffff2a,0 0 40px #ffc83d99,inset 0 -6px 12px #0005;animation:float 3.2s ease-in-out infinite}
+.rhero b{display:block;font-size:24px}.rhero small{display:block;opacity:.8}.rhero .rules{opacity:.5;font-size:11px;margin-top:8px}
+.xp.wide{height:10px;margin:8px 8% 4px}
+.ladder{position:relative;padding-left:4px}
+.ladder::before{content:'';position:absolute;left:30px;top:20px;bottom:20px;width:4px;border-radius:4px;background:linear-gradient(#ffd35c,#ffffff22)}
+.step{position:relative;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 0;animation:rise .45s cubic-bezier(.2,.8,.3,1) both}
+.step .node{width:52px;height:52px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:26px;background:#0a1740;border:3px solid #ffffff2a;z-index:1}
+.step.done .node{border-color:#ffd35c;background:linear-gradient(145deg,#4b3a08,#1b1400)}
+.step.now .node{border-color:#fff;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc83d 55%,#a86400);box-shadow:0 0 0 4px #ffffff33,0 0 24px #ffc83d;animation:turn 1.6s ease-in-out infinite}
+.step.lock{opacity:.55}
+.step .sbody{flex:1;min-width:0;background:var(--glass),#0a1740;border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.step.now .sbody{border-color:#ffd35c}.step.ready .sbody{border-color:#2ee56b;box-shadow:0 0 16px #2ee56b44}
+.step b{display:block}.step small{display:block;opacity:.6;font-size:11px}
+.gift{display:inline-block;margin-top:3px;font-size:12px;font-weight:800;color:var(--gold)}
+.step .btn{padding:9px 12px;font-size:13px;flex:none}
+/* задания */
+.chest{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;margin-bottom:12px;background:linear-gradient(150deg,#243a8a,#0e1745);border:1px solid #ffffff2a;box-shadow:0 10px 24px #0006}
+.chest.ready{background:linear-gradient(150deg,#ff9a2e,#7a2d05);border-color:#ffd35c;box-shadow:0 10px 30px #ff9a2e55}
+.chest>*{position:relative}.chest .shine{position:absolute;inset:-120%;opacity:.7}
+.cicon{font-size:46px;filter:drop-shadow(0 4px 6px #0007)}.chest.ready .cicon{animation:wiggle 2.2s ease-in-out infinite}
+.chest b{font-size:18px}.chest small{display:block;opacity:.85}
+.task{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;margin-bottom:9px;background:var(--glass),#0a1740;border:1px solid var(--line);animation:rise .45s cubic-bezier(.2,.8,.3,1) both}
+.task.can{border-color:#2ee56b;box-shadow:0 0 18px #2ee56b44}.task.done{opacity:.6}
+.ticon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(145deg,#2d4bb0,#101e55);flex:none}
+.task small{display:block;opacity:.7;margin-top:3px}
+.task .bar{margin:6px 0 0}
+/* магазин */
+.preview{margin-bottom:12px}
+.pfelt{position:relative;height:120px;border-radius:22px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 90% at 50% 50%,var(--felt-a),var(--felt-b));border:2px solid #ffffff22;box-shadow:inset 0 0 40px #0008,0 10px 24px #0006}
+.pfelt .back{position:relative;width:54px;height:78px;margin:0 -8px;box-shadow:0 8px 14px #0009;transition:transform .3s}
+.pfelt .back:nth-child(1){transform:rotate(-12deg) translateY(4px)}.pfelt .back:nth-child(3){transform:rotate(12deg) translateY(4px)}
+.pfelt .back:nth-child(2){z-index:1;animation:float 3s ease-in-out infinite}
+.pmark{position:absolute;bottom:6px;font-size:12px;letter-spacing:8px;color:#ffffff22;font-weight:900}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:#000a;border:1px solid var(--line);margin-bottom:12px}
+.seg button{padding:10px;border-radius:12px;font-weight:900;color:#9db8ef;transition:background .25s,color .25s}
+.seg button.on{background:linear-gradient(#3b78ff,#1d3fa8);color:#fff;box-shadow:0 4px 12px #1d3fa88a}
+.shop .item{animation:rise .4s cubic-bezier(.2,.8,.3,1) both;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;overflow:hidden}
+.item.on{border-color:#2ee56b;box-shadow:0 0 20px #2ee56b55}
+.item.locked .sample{filter:saturate(.7)}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;background:#ffffff14}
+.tag.on{background:#2ee56b;color:#04301a}.tag.price{background:#000a;color:var(--gold);border:1px solid #ffd35c66}.tag.price.poor{color:#ff8a98;border-color:#ff5c7766}.tag.lock{background:#2b1b52;color:#d4b8ff}
+/* профиль */
+.phero{position:relative;overflow:hidden;text-align:center;padding:20px 14px 16px;border-radius:22px;margin-bottom:12px;background:radial-gradient(120% 120% at 50% 0,#2d4bb0,#0c1544 65%);border:1px solid #ffffff2a;box-shadow:0 12px 30px #0007}
+.phero>*{position:relative}.phero .shine{position:absolute;inset:-80%;opacity:.5}
+.ring.prog.bigring{width:124px;height:124px;padding:5px;position:relative;margin:0 auto}
+.ring.prog.bigring .ava{width:114px;height:114px;font-size:60px;background:linear-gradient(145deg,#2d4bb0,#101e55)}
+.rbadge{position:absolute;right:-4px;bottom:-4px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:#0a1740;border:2px solid var(--gold);box-shadow:0 4px 10px #0008;animation:iconpop .6s cubic-bezier(.2,1.8,.4,1) .4s both}
+.phero h2{margin:10px 0 2px}.phero small{opacity:.8}
+.stats div{position:relative;border:1px solid var(--line);background:var(--glass),#0a1740}
+.stats i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bd{text-align:center;padding:10px 4px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff14;opacity:.5}
+.bd span{display:block;font-size:26px}.bd small{display:block;font-size:10px;margin-top:2px}
+.bd.got{opacity:1;background:linear-gradient(160deg,#4b3a08,#1b1400);border-color:#ffd35c88;box-shadow:0 0 14px #ffd35c33}
+.bd.got span{animation:float 3s ease-in-out infinite}
+.faces button{border:1px solid var(--line)}
+.faces button.on{box-shadow:0 0 0 3px #2ee56b,0 0 16px #2ee56b88;transform:scale(1.08)}
 </style>
 </head>
 <body>
@@ -330,7 +566,8 @@ if (tgUser && tgUser.photo_url && !save.picked) save.avatar = -1;
 
 // ───── Помощники интерфейса ─────
 function el(tag, props = {}, ...kids) {
-  const e = Object.assign(document.createElement(tag), props);
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) { if (k.startsWith('data-')) e.setAttribute(k, v); else e[k] = v; }
   e.append(...kids.flat().filter((k) => k !== null && k !== undefined && k !== false));
   return e;
 }
@@ -364,7 +601,8 @@ function applyTheme() {
 const SERVER = '';
 let view = 'home';
 let token = '', roomCode = '', stream = null, session = 0, wake = false;
-let state = null, selected = null, deadline = 0, seen = new Set(), emotes = {}, result = null;
+let renderedState = null, lastStatus = '', lastAction = '';
+let state = null, selected = null, deadline = 0, seen = new Set(), emotes = {}, result = null, rankUp = null, lastGid = '';
 let publicTables = [], scanning = false;
 const opts = { bet: 100, deck: 36, mode: 'podkidnoy', max: 2, throwers: 'all', time: 30, open: false };
 const weight = (g, c) => parseInt(c, 10) + (c.slice(-1) === g.trump ? 20 : 0);
@@ -456,6 +694,166 @@ const startBot = () => enter({ create: opts, bots: opts.max - 1 }, 'Готови
 const createTable = (open = opts.open) => enter({ create: { ...opts, open } }, open ? 'Открываем стол…' : 'Создаём стол…');
 const join = (code) => enter({ room: code }, 'Подключаемся…');
 
+
+// ───── Анимации ─────
+const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rectOf = (n) => (n ? n.getBoundingClientRect() : null);
+const mid = (r) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+const EASE = 'cubic-bezier(.2,.8,.25,1)';
+
+// Снимок карт перед перерисовкой: положение и копия, чтобы потом проиграть полёт.
+function snap() {
+  const m = new Map();
+  for (const n of document.querySelectorAll('[data-cid]')) {
+    const r = n.getBoundingClientRect();
+    if (r.width) m.set(n.dataset.cid, { r, where: n.closest('#hand') ? 'hand' : 'table', node: n.cloneNode(true) });
+  }
+  return m;
+}
+
+function ghostFly(info, to, opts = {}) {
+  const g = info.node;
+  g.className = g.className.replace(/\b(on|off|sel|new|lands|target)\b/g, '') + ' fx';
+  Object.assign(g.style, { left: info.r.left + 'px', top: info.r.top + 'px', width: info.r.width + 'px', height: info.r.height + 'px', translate: 'none', rotate: 'none', margin: 0 });
+  document.body.append(g);
+  const dx = to.x - (info.r.left + info.r.width / 2), dy = to.y - (info.r.top + info.r.height / 2);
+  const a = g.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(${opts.scale || 0.55}) rotate(${opts.rot || 18}deg)`, opacity: opts.fade === false ? 1 : 0.15 }],
+    { duration: opts.ms || 520, delay: opts.delay || 0, easing: EASE, fill: 'forwards' });
+  a.onfinish = () => g.remove();
+}
+
+// Карта летит поверх всего (рука обрезает содержимое), настоящая появляется по прилёту.
+function viaGhost(n, from, delay = 0, ms = 460) {
+  const r = n.getBoundingClientRect();
+  const g = n.cloneNode(true);
+  g.className = g.className.replace(/\b(on|off|sel|new|lands|target)\b/g, '') + ' fx';
+  const sw = from.width || r.width * 0.6, sh = from.height || r.height * 0.6;
+  const fx = from.left !== undefined ? from.left + sw / 2 : from.x, fy = from.top !== undefined ? from.top + sh / 2 : from.y;
+  Object.assign(g.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', translate: 'none', rotate: 'none', margin: 0 });
+  document.body.append(g);
+  n.style.visibility = 'hidden';
+  const dx = fx - (r.left + r.width / 2), dy = fy - (r.top + r.height / 2);
+  const a = g.animate([{ transform: `translate(${dx}px,${dy}px) scale(${sw / r.width}) rotate(-14deg)`, opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'none', opacity: 1 }],
+    { duration: ms, delay, easing: EASE, fill: 'backwards' });
+  const end = () => { n.style.visibility = ''; g.remove(); };
+  a.onfinish = end; a.oncancel = end;
+  setTimeout(end, ms + delay + 300);
+}
+
+function flyFrom(node, from, delay = 0, ms = 420, spin = -14) {
+  const r = node.getBoundingClientRect();
+  const dx = from.x - (r.left + r.width / 2), dy = from.y - (r.top + r.height / 2);
+  node.animate([{ transform: `translate(${dx}px,${dy}px) scale(.5) rotate(${spin}deg)`, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: 'none', opacity: 1 }],
+    { duration: ms, delay, easing: EASE, fill: 'backwards' });
+}
+
+function animateAfter(before, old) {
+  if (REDUCED || !state || !state.game) return;
+  const g = state.game, og = old && old.game && old.gid === state.gid ? old.game : null;
+  const handBox = document.getElementById('hand'), deckNode = document.querySelector('.deck'), discard = document.querySelector('.discard');
+  const deckPos = deckNode ? mid(rectOf(deckNode)) : { x: 40, y: window.innerHeight / 2 };
+  const foeNode = (pid) => document.querySelector(`.who[data-pid="${pid}"]`);
+  const foePos = (pid) => { const n = foeNode(pid); return n ? mid(rectOf(n)) : { x: window.innerWidth / 2, y: 80 }; };
+  // кто сколько карт отдал / получил
+  const gave = [], got = [];
+  if (og) for (const p of g.players) {
+    const o = og.players.find((x) => x.id === p.id); if (!o) continue;
+    const d = p.count - o.count;
+    if (d < 0) for (let i = 0; i < -d; i++) gave.push(p.id); else if (d > 0) got.push(p.id);
+  }
+  let gi = 0, order = 0;
+  const now = new Set();
+  for (const n of document.querySelectorAll('[data-cid]')) {
+    const id = n.dataset.cid; now.add(id);
+    const was = before.get(id);
+    if (was) {
+      const r = n.getBoundingClientRect();
+      const dx = was.r.left - r.left, dy = was.r.top - r.top, sc = was.r.width / r.width;
+      if (n.closest('#hand') && was.where === 'table') { viaGhost(n, was.r, (order++ % 6) * 40, 480); }
+      else if (Math.abs(dx) > 1 || Math.abs(dy) > 1 || Math.abs(sc - 1) > .03) {
+        n.animate([{ transform: `translate(${dx}px,${dy}px) scale(${sc})`, zIndex: 20 }, { transform: 'none', zIndex: 20 }], { duration: 420, easing: EASE, delay: (order++ % 6) * 30 });
+        if (was.where === 'hand' && !n.closest('#hand')) { n.classList.add('lands'); }
+      }
+    } else if (n.classList.contains('new')) {
+      if (n.closest('#hand')) viaGhost(n, { x: deckPos.x, y: deckPos.y, width: 40, height: 58 }, (order++ % 8) * 90, 520);
+      else { const who = gave[gi++]; flyFrom(n, who ? foePos(who) : { x: window.innerWidth / 2, y: 100 }, 0, 420, 10); n.classList.add('lands'); }
+    }
+  }
+  // карты, которых больше нет на экране: отбой или взяли
+  if (og && before.size) {
+    const discarded = g.discard > og.discard;
+    const taker = got[0];
+    let k = 0;
+    for (const [id, info] of before) {
+      if (now.has(id) || info.where !== 'table') continue;
+      if (discarded) { const to = discard ? mid(rectOf(discard)) : { x: window.innerWidth - 30, y: window.innerHeight / 2 }; ghostFly(info, to, { ms: 520, delay: 80 + k++ * 40, rot: 40 }); }
+      else if (taker) ghostFly(info, taker === state.you || (g.players[g.me] && g.players[g.me].id === taker) ? (handBox ? mid(rectOf(handBox)) : deckPos) : foePos(taker), { ms: 520, delay: k++ * 40 });
+      else ghostFly(info, deckPos, { ms: 400 });
+    }
+  }
+  // счётчики у соперников
+  if (og) for (const p of g.players) {
+    const o = og.players.find((x) => x.id === p.id);
+    if (o && o.count !== p.count) { const b = document.querySelector(`.who[data-pid="${p.id}"] .badge`); if (b) b.classList.add('bump'); }
+  }
+  if (og && og.deckSize !== g.deckSize) { const b = document.querySelector('.deck b'); if (b) b.classList.add('tick'); }
+}
+
+// Искры / монетки из точки
+function sparks(x, y, n = 14, set = ['✨', '⭐', '🪙']) {
+  if (REDUCED) return;
+  for (let i = 0; i < n; i++) {
+    const e = el('span', { className: 'spark', textContent: set[i % set.length] });
+    const a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 90;
+    e.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 20}px;--rot:${Math.random() * 360 - 180}deg;animation-delay:${Math.random() * 0.12}s`;
+    document.body.append(e); setTimeout(() => e.remove(), 1100);
+  }
+}
+const burstAt = (node, n) => { const r = rectOf(node); if (r) sparks(r.left + r.width / 2, r.top + r.height / 2, n); };
+
+function confetti(box, n = 70) {
+  if (REDUCED) return;
+  const colors = ['#ffd35c', '#2ee56b', '#ff5c77', '#6ea0ff', '#c58bff', '#fff'];
+  for (let i = 0; i < n; i++) {
+    const c = el('i', { className: 'confetti' });
+    c.style.cssText = `left:${Math.random() * 100}%;background:${colors[i % colors.length]};--dx:${Math.random() * 160 - 80}px;--rot:${Math.random() * 900 - 450}deg;animation-duration:${2.2 + Math.random() * 2.2}s;animation-delay:${Math.random() * 0.9}s`;
+    box.append(c);
+  }
+}
+
+// Число плавно «докручивается»
+function countUp(node, from, to, ms = 900) {
+  if (REDUCED) { node.textContent = money(to); return; }
+  const t0 = performance.now();
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+    node.textContent = money(Math.round(from + (to - from) * e));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// Экран нового ранга
+function rankUpView() {
+  const i = rankUp; if (i === null) return '';
+  const r = RANKS[i], claimed = save.claimed.includes(i);
+  const gift = r.back ? ` + рубашка «${BACKS[r.back].name}»` : r.felt ? ` + стол «${FELTS[r.felt].name}»` : '';
+  const box = el('div', { className: 'rankup' });
+  const done = () => { rankUp = null; if (state && state.game) render(); else open('home'); };
+  box.append(el('div', { className: 'ru' },
+    el('div', { className: 'shine' }),
+    el('span', { className: 'wave' }), el('span', { className: 'wave' }), el('span', { className: 'wave' }),
+    el('div', { className: 'medal' }, el('span', { textContent: r.icon })),
+    el('small', { className: 'k', textContent: 'Новый ранг' }),
+    el('h2', { textContent: r.name }),
+    r.reward ? el('div', { className: 'gift' }, coin(), el('span', { className: 'count', textContent: claimed ? money(r.reward) : '0' }), gift ? el('small', { textContent: gift, style: 'font-size:12px;opacity:.8' }) : null) : null,
+    el('div', { className: 'btns' }, button(claimed || !r.reward ? 'Круто!' : 'Забрать награду', (ev) => {
+      if (!claimed && r.reward) { const n = claimRank(save, i); persist(); if (n) { burstAt(ev.currentTarget, 18); toast(`+${money(n)} фишек`); } buzz('medium'); setTimeout(done, 350); } else done();
+    }, 'btn gold wide'))));
+  setTimeout(() => { confetti(box); const c = box.querySelector('.count'); if (c && !claimed) countUp(c, 0, r.reward, 1200); buzz('heavy'); }, 650);
+  return box;
+}
+
 // ───── События партии ─────
 function aborted(share) {
   if (save.pending) {
@@ -475,11 +873,16 @@ function receive(s) {
     if (startStake(save, s.gid, s.bet)) { seen = new Set(); result = null; persist(); }
     if (s.active.includes(s.you) && !(old && old.active && old.active.includes(s.you))) buzz();
   } else if (g && g.over) {
+    const rankBefore = rankIndex(save.peak);
     const done = finishGame(save, {
       gid: s.gid, fool: g.fool, you: s.you, players: g.players.length, took: g.players[g.me].took,
       bot: s.members.some((m) => m.bot),
     });
-    if (done) { result = done; persist(); buzz('heavy'); }
+    if (done) {
+      result = done; persist(); buzz('heavy');
+      const after = rankIndex(save.peak);
+      if (after > rankBefore) rankUp = after;
+    }
   } else {
     result = null;
   }
@@ -510,8 +913,9 @@ function leaveTable() {
 }
 
 // ───── Экраны ─────
-function goHome() { leaveNetwork(); view = 'home'; home(); scan(); }
-function open(name) { stopScout(); view = name; ({ home: () => { home(); scan(); }, ranks, tasks, shop, profile })[name](); }
+function flagAnim() { app.dataset.anim = '1'; clearTimeout(flagAnim.t); flagAnim.t = setTimeout(() => delete app.dataset.anim, 800); }
+function goHome() { leaveNetwork(); view = 'home'; flagAnim(); home(); scan(); }
+function open(name) { stopScout(); view = name; flagAnim(); ({ home: () => { home(); scan(); }, ranks, tasks, shop, profile })[name](); }
 
 function nav() {
   const items = [['shop', '🛒', 'Магазин'], ['tasks', '📋', 'Задания'], ['home', '🃏', 'Играть'], ['ranks', '🏆', 'Ранги'], ['profile', '👤', 'Профиль']];
@@ -551,24 +955,57 @@ function home() {
   const part = next ? ((save.rating - RANKS[rank].at) / (next.at - RANKS[rank].at)) * 100 : 100;
   const opt = (title, value, key, values) => el('button', { onclick: () => cycle(key, values), ariaLabel: title },
     value, el('small', { textContent: title }));
-  const step = (d) => { opts.bet = BETS[Math.max(0, Math.min(BETS.length - 1, BETS.indexOf(opts.bet) + d))]; home(); };
   const code = el('input', { className: 'field', placeholder: 'Код стола', maxLength: 6, value: linkCode });
-  const ringBox = el('div', { className: 'ring prog' }, el('div', { className: 'ava', textContent: RANKS[rank].icon }));
+  const ringBox = el('div', { className: 'ring prog' }, avatar(meCard()));
   ringBox.style.setProperty('--p', part);
+  const bonusReady = save.bonusDay !== today();
+  const tasksReady = TASKS.some((t) => !save.done.includes(t.id) && (save.progress[t.id] || 0) >= t.goal);
+  const winrate = save.games ? Math.round((save.wins / save.games) * 100) : 0;
+  const chipColors = { 100: '#7b8cff', 250: '#2ec46b', 500: '#e0405a', 1000: '#2e9bff', 2500: '#a35cff', 5000: '#ffb300' };
+  const chip = (v) => {
+    const b = el('button', { className: `pchip ${opts.bet === v ? 'on' : ''}`, disabled: v > save.chips && v > BETS[0], ariaLabel: `Ставка ${v}`,
+      onclick: () => { opts.bet = v; buzz(); home(); } }, el('span', { textContent: v >= 1000 ? v / 1000 + 'K' : v }));
+    b.style.setProperty('--c', chipColors[v]);
+    return b;
+  };
+  const suits = ['♠', '♥', '♦', '♣', '♠', '♥', '♦', '♣'].map((x, i) => {
+    const e = el('i', { className: 'drift', textContent: x });
+    e.style.cssText = `left:${6 + i * 12.5}%;animation-delay:${-i * 2.1}s;animation-duration:${14 + (i % 3) * 4}s;font-size:${22 + (i % 3) * 10}px;color:${i % 2 ? '#ff5c77' : '#9db8ef'}`;
+    return e;
+  });
+  const fan = ['6♥', 'Q♠', 'A♦', 'K♣'].map((c, i) => {
+    const red = '♥♦'.includes(c.slice(-1));
+    const e = el('div', { className: `fcard ${red ? 'red' : ''}` }, el('b', { textContent: c.slice(0, -1) }), el('span', { textContent: c.slice(-1) }));
+    e.style.setProperty('--r', (i - 1.5) * 13 + 'deg'); e.style.setProperty('--x', (i - 1.5) * 26 + 'px'); e.style.animationDelay = `${-i * .5}s`;
+    return e;
+  });
   page('',
-    el('div', { className: 'hero' },
-      el('button', { onclick: () => open('profile') }, avatar(meCard()), el('b', { textContent: myName() })),
-      el('button', { onclick: () => open('ranks') }, ringBox, el('b', { textContent: `${RANKS[rank].name} · ${save.rating}` })),
-      el('button', { onclick: () => { const n = claimDaily(save) || helpChips(); persist(); toast(n ? `+${money(n)} фишек` : 'Бонус уже получен, приходите завтра'); home(); } },
-        el('div', { className: 'chipicon', textContent: '+' }), el('b', { textContent: money(save.chips) }))),
-    el('div', { className: 'tiles' },
-      el('button', { className: 't1', onclick: () => open('tasks') }, el('span', { textContent: '📋' }), 'Задания'),
-      el('button', { className: 't2', onclick: () => open('ranks') }, el('span', { textContent: '👑' }), 'Награды'),
-      el('button', { className: 't3', onclick: () => { startBot(); } }, el('span', { textContent: '🤖' }), 'С ботом')),
+    el('div', { className: 'bgsuits' }, suits),
+    el('div', { className: 'me' },
+      el('button', { className: 'mecard', onclick: () => open('profile') }, ringBox,
+        el('div', { className: 'info' }, el('b', { textContent: myName() }),
+          el('small', { textContent: `${RANKS[rank].icon} ${RANKS[rank].name} · ${save.rating}` }),
+          el('div', { className: 'xp' }, el('span', { style: `width:${part}%` })),
+          el('small', { className: 'nx', textContent: next ? `до «${next.name}»: ${next.at - save.rating}` : 'Высший ранг' }))),
+      el('button', { className: 'wallet', onclick: () => { const n = claimDaily(save) || helpChips(); persist(); toast(n ? `+${money(n)} фишек` : 'Бонус уже получен, приходите завтра'); home(); } },
+        el('div', { className: 'chipicon', textContent: '+' }), el('b', { className: 'count', textContent: money(save.chips) }), el('small', { textContent: 'фишки' }))),
+    el('div', { className: 'banner' },
+      el('div', { className: 'fan' }, fan),
+      el('div', { className: 'btxt' }, el('h1', { textContent: 'Дурак онлайн' }),
+        el('small', { textContent: publicTables.length ? `🟢 Открытых столов: ${publicTables.length}` : 'Играйте с друзьями и ботами' }))),
+    el('div', { className: 'quick' },
+      el('button', { className: `q q1 ${bonusReady ? 'hot' : ''}`, onclick: () => open('tasks') }, el('span', { textContent: '🎁' }), el('b', { textContent: bonusReady ? 'Бонус дня' : 'Задания' }), el('small', { textContent: bonusReady ? `+${DAILY} фишек` : 'на сегодня' }), tasksReady || bonusReady ? el('i', { className: 'pin' }) : null),
+      el('button', { className: 'q q2', onclick: () => open('ranks') }, el('span', { textContent: '👑' }), el('b', { textContent: 'Ранги' }), el('small', { textContent: 'награды' })),
+      el('button', { className: 'q q3', onclick: () => open('shop') }, el('span', { textContent: '🛍' }), el('b', { textContent: 'Магазин' }), el('small', { textContent: 'рубашки, столы' })),
+      el('button', { className: 'q q4', onclick: () => startBot() }, el('span', { textContent: '🤖' }), el('b', { textContent: 'С ботом' }), el('small', { textContent: 'тренировка' }))),
+    el('div', { className: 'stats3' },
+      el('div', {}, el('b', { textContent: save.games }), 'партий'),
+      el('div', {}, el('b', { textContent: winrate + '%' }), 'побед'),
+      el('div', {}, el('b', { textContent: (save.streak ? '🔥' : '') + save.streak }), 'серия'),
+      el('div', {}, el('b', { textContent: save.best }), 'рекорд')),
     el('div', { className: 'play' },
-      el('div', { className: 'betrow' }, button('−', () => step(-1), '', { disabled: opts.bet === BETS[0], ariaLabel: 'Меньше ставка' }),
-        el('div', { className: 'bet' }, coin(), money(opts.bet), el('small', { textContent: 'ставка' })),
-        button('+', () => step(1), '', { disabled: opts.bet === BETS[BETS.length - 1], ariaLabel: 'Больше ставка' })),
+      el('div', { className: 'sub', textContent: 'Ставка' }),
+      el('div', { className: 'pchips' }, BETS.map(chip)),
       el('div', { className: 'opts' },
         opt('колода', String(opts.deck), 'deck', [24, 36, 52]),
         opt(opts.mode === 'podkidnoy' ? 'подкидной' : 'переводной', opts.mode === 'podkidnoy' ? '↺' : '⇄', 'mode', ['podkidnoy', 'perevodnoy']),
@@ -578,7 +1015,7 @@ function home() {
       button('ИГРАТЬ', quickPlay, 'go')),
     el('div', { className: 'row2' },
       button(opts.open ? '🌐 Виден всем' : '🔒 Приватный', () => { opts.open = !opts.open; home(); }, 'privacy'),
-      button('Создать стол', () => createTable())),
+      button('👥 С друзьями', () => createTable(false))),
     el('div', { className: 'code' }, code, button('Войти', () => {
       const v = code.value.trim().toUpperCase();
       if (v.length !== 6) return toast('Код состоит из 6 знаков');
@@ -622,70 +1059,105 @@ function drawTables() {
   }));
 }
 
+function untilMidnight() {
+  const n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n;
+  return `${Math.floor(t / 3600000)} ч ${Math.floor((t % 3600000) / 60000)} мин`;
+}
+const rewardText = (r) => `${money(r.reward)}${r.back ? ` + рубашка «${BACKS[r.back].name}»` : r.felt ? ` + стол «${FELTS[r.felt].name}»` : ''}`;
+
 function ranks() {
-  const current = rankIndex(save.rating);
-  page('Ранги',
-    el('div', { className: 'card-box' }, el('div', { className: 'line' },
-      el('div', { className: 'rankicon', textContent: RANKS[current].icon }),
-      el('div', { className: 'grow' }, el('b', { textContent: `${RANKS[current].name} · рейтинг ${save.rating}` }),
-        el('small', { textContent: RANKS[current + 1] ? `До ранга «${RANKS[current + 1].name}»: ${RANKS[current + 1].at - save.rating}` : 'Высший ранг' }))),
-      el('small', { textContent: 'Победа +25, поражение −15, ничья +5. С ботом: +10, −5, +2.' })),
-    RANKS.map((r, i) => {
-      const got = save.claimed.includes(i), reached = save.peak >= r.at;
-      const gift = r.back ? ` + рубашка «${BACKS[r.back].name}»` : r.felt ? ` + стол «${FELTS[r.felt].name}»` : '';
-      return el('div', { className: 'card-box line' },
-        el('div', { className: 'rankicon', textContent: r.icon }),
-        el('div', { className: 'grow' }, el('b', { textContent: r.name }),
-          el('small', { textContent: r.reward ? `${r.at} очков · ${money(r.reward)} фишек${gift}` : 'Стартовый ранг' })),
-        !r.reward ? null : got ? el('span', { textContent: '✅' })
-          : button(reached ? 'Забрать' : '🔒', () => { const n = claimRank(save, i); persist(); if (n) toast(`+${money(n)} фишек`); ranks(); }, 'btn green', { disabled: !reached }));
-    }));
+  const current = rankIndex(save.rating), cur = RANKS[current], nx = RANKS[current + 1];
+  const part = nx ? ((save.rating - cur.at) / (nx.at - cur.at)) * 100 : 100;
+  const hero = el('div', { className: 'rhero' }, el('div', { className: 'shine' }),
+    el('div', { className: 'bigmedal', textContent: cur.icon }),
+    el('b', { textContent: cur.name }), el('small', { textContent: `Рейтинг ${save.rating}` }),
+    el('div', { className: 'xp wide' }, el('span', { style: `width:${part}%` })),
+    el('small', { className: 'nx', textContent: nx ? `До «${nx.name}»: ${nx.at - save.rating}` : 'Высший ранг достигнут' }),
+    el('small', { className: 'rules', textContent: 'Победа +25, поражение −15, ничья +5. С ботом: +10, −5, +2.' }));
+  const ladder = el('div', { className: 'ladder' }, RANKS.map((r, i) => {
+    const got = save.claimed.includes(i), reached = save.peak >= r.at, ready = reached && r.reward && !got;
+    const state = i === current ? 'now' : reached ? 'done' : 'lock';
+    return el('div', { className: `step ${state} ${ready ? 'ready' : ''}`, style: `animation-delay:${i * 60}ms` },
+      el('div', { className: 'node', textContent: reached ? r.icon : '🔒' }),
+      el('div', { className: 'sbody' }, el('b', { textContent: r.name }),
+        el('small', { textContent: `${r.at} очков` }),
+        r.reward ? el('span', { className: 'gift' }, coin(), rewardText(r)) : el('small', { textContent: 'Стартовый ранг' })),
+      !r.reward ? null : got ? el('span', { className: 'ok', textContent: '✓' })
+        : button(reached ? 'Забрать' : '', (ev) => { const n = claimRank(save, i); persist(); if (n) { burstAt(ev.currentTarget, 16); buzz('medium'); toast(`+${money(n)} фишек`); } setTimeout(ranks, n ? 450 : 0); }, 'btn green', { disabled: !reached, hidden: !reached }));
+  }));
+  page('Ранги', hero, ladder);
+  const now = ladder.querySelector('.step.now'); if (now) setTimeout(() => now.scrollIntoView({ block: 'center', behavior: 'smooth' }), 400);
 }
 
+const TASK_ICON = { play: '🃏', win: '🏆', clean: '🧼' };
 function tasks() {
   newDay(save);
-  page('Задания',
-    el('div', { className: 'card-box line' }, el('div', { className: 'rankicon', textContent: '🎁' }),
-      el('div', { className: 'grow' }, el('b', { textContent: 'Ежедневный бонус' }), el('small', { textContent: `${DAILY} фишек раз в день` })),
-      button('Забрать', () => { const n = claimDaily(save); persist(); if (n) toast(`+${n} фишек`); tasks(); }, 'btn green', { disabled: save.bonusDay === today() })),
-    TASKS.map((t) => {
-      const have = Math.min(save.progress[t.id] || 0, t.goal), done = save.done.includes(t.id);
+  const ready = save.bonusDay !== today();
+  const doneCount = TASKS.filter((t) => save.done.includes(t.id)).length;
+  const chest = el('div', { className: `chest ${ready ? 'ready' : ''}` }, el('div', { className: 'shine' }),
+    el('div', { className: 'cicon', textContent: ready ? '🎁' : '📦' }),
+    el('div', { className: 'grow' }, el('b', { textContent: ready ? 'Бонус дня' : 'Бонус получен' }),
+      el('small', { textContent: ready ? `+${DAILY} фишек ждут вас` : `Следующий через ${untilMidnight()}` })),
+    ready ? button('Забрать', (ev) => { const n = claimDaily(save); persist(); if (n) { burstAt(ev.currentTarget, 20); buzz('medium'); toast(`+${n} фишек`); } setTimeout(tasks, n ? 450 : 0); }, 'btn gold') : el('span', { className: 'ok', textContent: '✓' }));
+  page('Задания', chest,
+    el('div', { className: 'title' }, el('span', { textContent: 'Задания дня' }), el('small', { textContent: `${doneCount}/${TASKS.length}` })),
+    TASKS.map((t, i) => {
+      const have = Math.min(save.progress[t.id] || 0, t.goal), done = save.done.includes(t.id), can = have >= t.goal && !done;
       const bar = el('div', { className: 'bar' }, el('span', { style: `width:${(have / t.goal) * 100}%` }));
-      return el('div', { className: 'card-box line' },
-        el('div', { className: 'grow' }, el('b', { textContent: t.title }), el('small', { textContent: `${have}/${t.goal} · награда ${t.reward}` }), bar),
-        done ? el('span', { textContent: '✅' })
-          : button('Забрать', () => { const n = claimTask(save, t.id); persist(); if (n) toast(`+${n} фишек`); tasks(); }, 'btn green', { disabled: have < t.goal }));
-    }));
+      return el('div', { className: `task ${done ? 'done' : ''} ${can ? 'can' : ''}`, style: `animation-delay:${(i + 1) * 70}ms` },
+        el('div', { className: 'ticon', textContent: TASK_ICON[t.id] || '⭐' }),
+        el('div', { className: 'grow' }, el('b', { textContent: t.title }), bar,
+          el('small', {}, `${have}/${t.goal} · `, coin(), `${t.reward}`)),
+        done ? el('span', { className: 'ok', textContent: '✓' })
+          : button('Забрать', (ev) => { const n = claimTask(save, t.id); persist(); if (n) { burstAt(ev.currentTarget, 14); buzz('medium'); toast(`+${n} фишек`); } setTimeout(tasks, n ? 450 : 0); }, 'btn green', { disabled: !can }));
+    }),
+    el('p', { className: 'foot', textContent: 'Задания обновляются каждый день.' }));
 }
 
+let shopTab = 'b';
 function shop() {
-  const grid = (kind, list) => el('div', { className: 'shop' }, Object.entries(list).map(([key, item]) => {
+  const kind = shopTab, list = kind === 'b' ? BACKS : FELTS;
+  const prev = el('div', { className: 'preview' }, el('div', { className: 'pfelt' },
+    el('span', { className: 'back' }), el('span', { className: 'back' }), el('span', { className: 'back' }), el('div', { className: 'pmark', textContent: 'ДУРАК' })));
+  const seg = el('div', { className: 'seg' },
+    button('🂠 Рубашки', () => { shopTab = 'b'; shop(); }, shopTab === 'b' ? 'on' : ''),
+    button('🟩 Столы', () => { shopTab = 'f'; shop(); }, shopTab === 'f' ? 'on' : ''));
+  const grid = el('div', { className: 'shop' }, Object.entries(list).map(([key, item], i) => {
     const owned = save.owned.includes(`${kind}:${key}`), on = save[kind === 'b' ? 'back' : 'felt'] === key;
     const sample = el('div', { className: `sample ${kind === 'f' ? 'table' : ''}` });
     sample.style.setProperty('--a', item.a); sample.style.setProperty('--b', item.b);
-    const label = on ? 'Выбрано' : owned ? 'Выбрать' : item.rank ? `Ранг «${item.rank}»` : `${money(item.price)} фишек`;
-    return el('button', { className: `item ${on ? 'on' : ''}`, onclick: () => {
+    const tag = on ? el('span', { className: 'tag on', textContent: '✓ Выбрано' })
+      : owned ? el('span', { className: 'tag', textContent: 'Выбрать' })
+      : item.rank ? el('span', { className: 'tag lock', textContent: `🔒 ${item.rank}` })
+      : el('span', { className: `tag price ${save.chips < item.price ? 'poor' : ''}` }, coin(), money(item.price));
+    return el('button', { className: `item ${on ? 'on' : ''} ${!owned ? 'locked' : ''}`, style: `animation-delay:${i * 60}ms`, onclick: (ev) => {
+      const had = owned;
       if (!buy(save, kind, key)) return toast(item.rank ? `Награда за ранг «${item.rank}»` : 'Не хватает фишек');
-      persist(); applyTheme(); shop();
-    } }, sample, el('b', { textContent: item.name }), el('div', { textContent: label }));
+      persist(); applyTheme(); if (!had) { burstAt(ev.currentTarget, 18); buzz('medium'); } shop();
+    } }, sample, el('b', { textContent: item.name }), tag);
   }));
-  page('Магазин',
-    el('div', { className: 'title', textContent: 'Рубашки карт' }), grid('b', BACKS),
-    el('div', { className: 'title', textContent: 'Столы' }), grid('f', FELTS),
-    el('p', { style: 'opacity:.6;text-align:center', textContent: 'Фишки только игровые: их нельзя купить за деньги или вывести.' }));
+  page('Магазин', prev, seg, grid,
+    el('p', { className: 'foot', textContent: 'Фишки только игровые: их нельзя купить за деньги или вывести.' }));
 }
 
 function profile() {
   const input = el('input', { className: 'field', value: myName(), maxLength: 20, ariaLabel: 'Ник' });
   const pick = (v) => { save.avatar = v; save.picked = true; persist(); profile(); };
-  const rank = RANKS[rankIndex(save.rating)];
+  const ri = rankIndex(save.rating), rank = RANKS[ri], nx = RANKS[ri + 1];
+  const part = nx ? ((save.rating - rank.at) / (nx.at - rank.at)) * 100 : 100;
   const rate = save.games ? Math.round((save.wins / save.games) * 100) : 0;
+  const ring = el('div', { className: 'ring prog bigring' }, avatar(meCard(), 'big'), el('span', { className: 'rbadge', textContent: rank.icon }));
+  ring.style.setProperty('--p', part);
+  const badges = [['🎯', 'Первая партия', save.games >= 1], ['🏆', 'Первая победа', save.wins >= 1], ['🔟', '10 партий', save.games >= 10],
+    ['🔥', 'Серия из 3', save.best >= 3], ['💎', 'Ранг Мастер', save.peak >= 900], ['👑', 'Легенда', save.peak >= 2500]];
   page('Профиль',
-    el('div', { className: 'card-box', style: 'text-align:center' }, avatar(meCard(), 'big'),
-      el('h2', { textContent: myName() }), el('div', { textContent: `${rank.icon} ${rank.name}` })),
-    el('div', { className: 'stats' }, [[save.games, 'Партий'], [rate + '%', 'Побед'], [save.rating, 'Рейтинг'],
-      [save.wins, 'Выиграно'], [save.losses, 'Проиграно'], [save.best, 'Лучшая серия']]
-      .map(([v, t]) => el('div', {}, el('b', { textContent: v }), t))),
+    el('div', { className: 'phero' }, el('div', { className: 'shine' }), ring, el('h2', { textContent: myName() }),
+      el('small', { textContent: `${rank.icon} ${rank.name} · рейтинг ${save.rating}` })),
+    el('div', { className: 'stats' }, [['🎮', save.games, 'Партий'], ['📈', rate + '%', 'Побед'], ['🔥', save.best, 'Лучшая серия'],
+      ['🏆', save.wins, 'Выиграно'], ['💀', save.losses, 'Проиграно'], ['🤝', save.draws || 0, 'Ничьих']]
+      .map(([ic, v, t]) => el('div', {}, el('i', { textContent: ic }), el('b', { textContent: v }), t))),
+    el('div', { className: 'title', textContent: 'Достижения' }),
+    el('div', { className: 'badges' }, badges.map(([ic, t, ok]) => el('div', { className: `bd ${ok ? 'got' : ''}` }, el('span', { textContent: ok ? ic : '🔒' }), el('small', { textContent: t })))),
     el('div', { className: 'title', textContent: 'Ник' }),
     el('div', { className: 'code' }, input, button('Сохранить', () => {
       save.nick = input.value.trim().slice(0, 20); persist(); toast('Ник сохранён'); profile();
@@ -694,7 +1166,7 @@ function profile() {
     el('div', { className: 'title', textContent: 'Аватар' }),
     tgUser && tgUser.photo_url ? button('Фото из Telegram', () => pick(-1)) : null,
     el('div', { className: 'faces' }, FACES.map((f, i) => button(f, () => pick(i), !myPhoto() && myAvatar() === i ? 'on' : ''))),
-    el('p', { style: 'opacity:.6;text-align:center', textContent: 'Прогресс хранится только на этом устройстве.' }));
+    el('p', { className: 'foot', textContent: 'Прогресс хранится только на этом устройстве.' }));
 }
 
 // ───── Стол ─────
@@ -702,9 +1174,11 @@ function card(c, cls = '', onclick = null, key = '') {
   const suit = c.slice(-1), rank = parseInt(c, 10);
   const fresh = key && !seen.has(key + c);
   if (key) seen.add(key + c);
-  return el('button', { className: `card ${'HD'.includes(suit) ? 'red' : ''} ${cls} ${fresh ? 'new' : ''}`, onclick },
+  const node = el('button', { className: `card ${'HD'.includes(suit) ? 'red' : ''} ${cls} ${fresh ? 'new' : ''}`, onclick },
     el('b', {}, String(FACE[rank] || rank), el('small', { textContent: SYM[suit] })),
     COURT[rank] ? el('i', { className: 'court', textContent: COURT[rank] }) : el('i', { textContent: SYM[suit] }));
+  if (key) node.dataset.cid = c;
+  return node;
 }
 const back = () => el('span', { className: 'back' });
 
@@ -763,7 +1237,7 @@ function render() {
   const foes = el('div', { className: 'foes' }, Array.from({ length: n - 1 }, (_, k) => {
     const i = (g.me + k + 1) % n, p = g.players[i], who2 = member(p.id);
     const s = seat(who2, p, g, i);
-    return el('div', { className: `who ${s.cls}` }, s.ring, el('span', { className: 'lvl', textContent: who2.bot ? '' : RANKS[who2.rank].icon }),
+    return el('div', { className: `who ${s.cls}`, 'data-pid': p.id }, s.ring, el('span', { className: 'lvl', textContent: who2.bot ? '' : RANKS[who2.rank].icon }),
       el('span', { className: 'badge', textContent: p.count }), el('span', { className: 'name', textContent: who2.name }), s.bubble);
   }));
 
@@ -796,7 +1270,9 @@ function render() {
     const usable = m.attack.includes(c) || m.transfer.includes(c) || (m.defend[c] || []).length;
     return card(c, `${usable ? 'on' : state.active.includes(state.you) ? 'off' : ''} ${selected === c ? 'sel' : ''}`, () => play(c), 'h');
   }));
-  hand.style.setProperty('--overlap', `-${Math.min(44, Math.max(10, (g.hand.length - 4) * 7))}px`);
+  { const cw = window.innerHeight <= 700 ? 60 : 72, avail = Math.min(window.innerWidth, 480) - 24, n = g.hand.length;
+    const ov = n > 1 ? Math.min(cw * 0.72, Math.max(6, (n * cw - avail) / (n - 1))) : 0;
+    hand.style.setProperty('--overlap', `-${Math.ceil(ov)}px`); }
 
   const mine = seat(member(state.you), g.players[g.me], g, g.me);
   const talk = el('div', { className: 'talk' },
@@ -804,31 +1280,46 @@ function render() {
     el('div', {}, PHRASES.map((p, i) => button(p, () => say(EMOTES.length + i), ''))));
 
   const oldHand = document.getElementById('hand'), scrolled = oldHand ? oldHand.scrollLeft : 0;
+  const before = snap(), prev = renderedState, freshGame = state.gid !== lastGid;
+  const actionLabel = action.textContent || '';
+  const stIn = status !== lastStatus ? ' in' : '', btnIn = actionLabel !== lastAction;
+  lastStatus = status; lastAction = actionLabel;
+  if (btnIn && action.classList) action.classList.add('in');
   app.replaceChildren(
-    el('div', { className: 'game' },
+    el('div', { className: 'game' + (freshGame ? ' fresh-game' : '') },
       el('div', { className: 'gbar' }, button('🏳', leaveTable, 'flag', { ariaLabel: 'Выйти' }),
         el('div', { className: 'bank' }, el('div', {}, coin(), money(state.bet * n), el('small', { textContent: 'банк' })),
           el('div', {}, `${state.deck} ${state.mode === 'perevodnoy' ? '⇄' : '↺'} ${SYM[g.trump]}`, el('small', { textContent: 'колода · козырь' }))),
         button('❔', () => toast(`Козырь ${SYM[g.trump]}. ${state.throwers === 'all' ? 'Подкидывают все' : 'Подкидывают соседи'}. Первый отбой: не больше 5 карт.`), '', { ariaLabel: 'Правила' })),
       foes, area,
-      el('div', { className: 'controls' }, el('div', { className: 'status', textContent: status }), action),
+      el('div', { className: 'controls' }, el('div', { className: 'status' + stIn, textContent: status }), action),
       hand,
       el('div', { className: 'bottom' }, talk,
-        el('div', { className: `mebox who ${mine.cls}` }, mine.ring, el('span', { className: 'name', textContent: myName() }), el('span', {}, coin(), money(save.chips)), mine.bubble))),
-    g.over && result ? resultDialog(member, g) : '');
+        el('div', { className: `mebox who ${mine.cls}`, 'data-pid': state.you }, mine.ring, el('span', { className: 'name', textContent: myName() }), el('span', {}, coin(), money(save.chips)), mine.bubble))),
+    g.over && result ? resultDialog(member, g) : '',
+    g.over && result && rankUp !== null ? rankUpView() : '');
   hand.scrollLeft = scrolled;
   tick();
+  renderedState = state;
+  animateAfter(before, prev);
+  if (freshGame) {
+    lastGid = state.gid;
+    const me = document.querySelector('.mebox .ring'), bank = document.querySelector('.bank');
+    if (me && bank && !REDUCED) { const a = rectOf(me), b = rectOf(bank); for (let i = 0; i < 5; i++) { const c = el('span', { className: 'spark', textContent: '🪙' }); c.style.cssText = `left:${a.left + 20}px;top:${a.top + 20}px;animation:none;transition:transform .7s ${EASE} ${i * .07}s,opacity .7s ${i * .07}s`; document.body.append(c); requestAnimationFrame(() => { c.style.transform = `translate(${b.left - a.left + 30 + i * 6}px,${b.top - a.top}px) scale(.6)`; c.style.opacity = '0'; }); setTimeout(() => c.remove(), 1200); } }
+  }
 }
 
 function resultDialog(member, g) {
   const title = { win: 'Победа!', loss: 'Вы дурак', draw: 'Ничья' }[result.result];
   const sign = (v) => (v > 0 ? '+' : '') + money(v);
   const canAgain = save.chips >= state.bet && state.members.length > 1;
-  return el('div', { className: 'overlay' }, el('div', { className: 'dialog' },
+  const net = el('span', { className: 'count', textContent: '0' });
+  setTimeout(() => { countUp(net, 0, Math.abs(result.net), 900); if (result.result === 'win') { const o = document.querySelector('.overlay'); if (o) confetti(o, 60); } }, 500);
+  return el('div', { className: 'overlay' }, el('div', { className: 'dialog ' + result.result, style: 'position:relative' },
     el('div', { className: 'big-icon', textContent: { win: '🏆', loss: '🤡', draw: '🤝' }[result.result] }),
     el('h2', { textContent: title }),
     g.fool && g.fool !== state.you ? el('div', { textContent: `Дурак: ${member(g.fool).name}` }) : null,
-    el('p', { className: result.net < 0 ? 'minus' : 'plus' }, coin(), sign(result.net)),
+    el('p', { className: result.net < 0 ? 'minus' : 'plus' }, coin(), result.net < 0 ? '−' : result.net > 0 ? '+' : '', net),
     el('p', { className: result.rating < 0 ? 'minus' : 'plus', textContent: `Рейтинг ${sign(result.rating)}` }),
     isHost() ? button('Ещё партию', () => { result = null; send({ type: 'start' }); }, 'btn green wide', { disabled: !canAgain })
       : el('p', { textContent: 'Создатель может начать ещё одну' }),
@@ -841,14 +1332,18 @@ function tick() {
   for (const r of document.querySelectorAll('.ring.run')) {
     r.style.setProperty('--p', part * 100);
     r.style.setProperty('--c', part > 0.5 ? '#2ee56b' : part > 0.25 ? '#ffd35c' : '#ff5c77');
+    r.classList.toggle('low', part < 0.25);
   }
 }
 setInterval(tick, 100);
 
 const linkCode = (params.get('room') || (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '').toUpperCase().slice(0, 6);
 applyTheme();
+flagAnim();
 home();
 if (/^[A-Z0-9]{6}$/.test(linkCode)) join(linkCode); else scan();
 </script>
 </body>
 </html>
+ 
+
