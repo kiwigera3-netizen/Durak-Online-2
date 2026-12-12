@@ -282,5 +282,11 @@ setInterval(() => {
   for (const [ip, list] of hits) if (!list.some((t) => now - t < 60000)) hits.delete(ip);
 }, 5000).unref();
 
+// Чтобы бесплатный Render не засыпал, раз в 10 минут обращаемся к своему публичному адресу.
+if (process.env.RENDER_EXTERNAL_URL && process.env.KEEP_ALIVE !== '0') {
+  const ping = () => require('https').get(process.env.RENDER_EXTERNAL_URL + '/health', (r) => r.resume()).on('error', () => {});
+  setInterval(ping, 10 * 60 * 1000).unref();
+}
+
 if (require.main === module) server.listen(PORT, () => console.log('Сервер запущен на порту ' + PORT));
 module.exports = { server };
