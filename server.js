@@ -27,6 +27,29 @@ const cleanMember = (id, m = {}) => ({
   rank: Number.isInteger(m.rank) && m.rank >= 0 && m.rank < RANKS ? m.rank : 0,
 });
 
+// Таблица лидеров: в памяти, с копией на диск (на бесплатном Render диск может сбрасываться).
+const SCORES = path.join(__dirname, 'scores.json');
+const scores = new Map();
+try { for (const r of JSON.parse(fs.readFileSync(SCORES, 'utf8'))) scores.set(r.id, r); } catch {}
+let saveTimer = 0;
+const flushScores = () => { saveTimer = 0; try { fs.writeFileSync(SCORES, JSON.stringify([...scores.values()])); } catch {} };
+const num = (v, max) => Math.max(0, Math.min(Math.floor(Number(v)) || 0, max));
+function score(body) {
+  const id = String(body.id || '').replace(/[^\w-]/g, '').slice(0, 40);
+  if (id.length < 6) throw new Error('Нет id');
+  if (!scores.has(id) && scores.size >= 5000) throw new Error('Таблица заполнена');
+  const m = cleanMember(id, body);
+  scores.set(id, { id, name: m.name, photo: m.photo, avatar: m.avatar, rating: num(body.rating, 100000),
+    games: num(body.games, 1e6), wins: num(body.wins, 1e6), best: num(body.best, 1e4), at: Date.now() });
+  if (!saveTimer) saveTimer = setTimeout(flushScores, 5000).unref();
+  return { ok: true };
+}
+function top(id) {
+  const all = [...scores.values()].sort((a, b) => b.rating - a.rating || b.wins - a.wins || a.at - b.at);
+  const place = id ? all.findIndex((r) => r.id === id) + 1 : 0;
+  return { total: all.length, place, list: all.slice(0, 50).map(({ at, ...r }) => r) };
+}
+
 function newRoom(o, open, bots) {
   const deck = pick(Number(o.deck), [24, 36, 52], 36);
   const max = Math.max(2, Math.min(Number(o.max) || 2, 6, deck / 6));
@@ -249,6 +272,7 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/health') return json(res, 200, { ok: true, rooms: rooms.size });
   if (limited(req)) return json(res, 429, { error: 'Слишком много запросов, подождите минуту' });
   if (req.method === 'GET' && url.pathname === '/api/tables') return json(res, 200, tables());
+  if (req.method === 'GET' && url.pathname === '/api/top') return json(res, 200, top(String(url.searchParams.get('id') || '').slice(0, 40)));
   if (req.method === 'GET' && url.pathname === '/events') {
     const t = tokens.get(url.searchParams.get('token')), room = t && rooms.get(t.room);
     const member = room && room.members.find((m) => m.id === t.id);
@@ -258,7 +282,7 @@ const server = http.createServer((req, res) => {
     res.write(`retry: 1500\ndata: ${JSON.stringify(snapshot(room, t.id))}\n\n`);
     return req.on('close', () => { room.streams.delete(res); member.seen = Date.now(); });
   }
-  const handler = req.method === 'POST' && { '/api/join': join, '/api/action': action }[url.pathname];
+  const handler = req.method === 'POST' && { '/api/join': join, '/api/action': action, '/api/score': score }[url.pathname];
   if (!handler) return json(res, 404, { error: 'Не найдено' });
   let raw = '';
   req.on('data', (c) => { raw += c; if (raw.length > 10000) req.destroy(); });
