@@ -998,7 +998,7 @@ function claimRank(s, i) {
 function claimTask(s, id) {
   newDay(s);
   const t = TASKS.find((x) => x.id === id);
-  if (!t || s.done.includes(id) || (s.progress[id] || 0) < t.goal) return 0;
+  if (!t || s.done.includes(id) || (s.progress[t.key] || 0) < t.goal) return 0;
   s.done.push(id); s.chips += t.reward;
   return t.reward;
 }
