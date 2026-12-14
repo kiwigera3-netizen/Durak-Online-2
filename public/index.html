@@ -1176,8 +1176,10 @@ const fx = (() => {
     timer = requestAnimationFrame(frame);
     if (t - last < 40) return; const dt = Math.min(2, (t - last) / 33); last = t;
     if (t - gt > 600) { gt = t; game = !!document.querySelector('.game'); }
+    if (game) { if (cv.style.visibility !== 'hidden') { cx.clearRect(0, 0, w, h); cv.style.visibility = 'hidden'; } return; }
+    if (cv.style.visibility === 'hidden') cv.style.visibility = '';
     cx.clearRect(0, 0, w, h);
-    const k = game ? Math.ceil(parts.length * .45) : parts.length;
+    const k = parts.length;
     for (let i = 0; i < k; i++) {
       const p = parts[i]; p.sw += .03 * p.sp * dt;
       if (kind === 'summer') { p.y -= p.v * .45 * dt; p.x += Math.sin(p.sw) * .5 * dt; if (p.y < -10) { p.y = h + 6; p.x = rnd(0, w); } }
@@ -1221,6 +1223,46 @@ function applyPerf() {
   setTimeout(() => requestAnimationFrame(step), 1500);
 }
 document.addEventListener('visibilitychange', () => fx.sync());
+// Замер плавности в игре: для отчёта и для автоматического перехода в «Эконом».
+const perfMon = (() => {
+  const st = { frames: 0, slow: 0, jank: 0, max: 0, sum: 0, renders: 0, rmax: 0, rsum: 0, games: 0, auto: false };
+  let last = 0, on = false, since = 0, win = [], rafId = 0;
+  const tickf = (t) => {
+    rafId = requestAnimationFrame(tickf);
+    if (!document.querySelector('.game') || document.hidden) { last = 0; since = 0; win = []; return; }
+    if (!since) since = t;
+    if (last) {
+      const d = t - last;
+      if (d < 1000 && t - since > 2500) {
+        st.frames++; st.sum += d; st.max = Math.max(st.max, d);
+        if (d > 34) st.slow++; if (d > 80) st.jank++;
+        win.push(d); if (win.length > 150) win.shift();
+        if (win.length === 150 && save.perf === 'auto' && !document.body.classList.contains('lite')) {
+          const bad = win.filter((x) => x > 40).length;
+          if (bad > 45) { document.body.classList.add('lite'); st.auto = true; fx.sync(); toast('Игра тормозит: включён упрощённый режим'); }
+          win = [];
+        }
+      }
+    }
+    last = t;
+  };
+  return {
+    st,
+    start() { if (!on) { on = true; rafId = requestAnimationFrame(tickf); } },
+    render(ms) { st.renders++; st.rsum += ms; st.rmax = Math.max(st.rmax, ms); },
+    report() {
+      const n = st.frames || 1, avg = st.sum / n, nav = navigator;
+      return ['Отчёт о плавности «Дурак онлайн»',
+        `Телефон: ${nav.userAgent}`,
+        `Экран: ${innerWidth}x${innerHeight}, плотность ${devicePixelRatio}, ядер ${nav.hardwareConcurrency || '?'}, память ${nav.deviceMemory || '?'} ГБ`,
+        `Режим: ${save.perf}${document.body.classList.contains('lite') ? ' (эконом включён' + (st.auto ? ' автоматически' : '') + ')' : ''}, сезон ${curSeason()}`,
+        `Кадров в игре: ${st.frames}, средний кадр ${avg.toFixed(1)} мс (~${(1000 / avg).toFixed(0)} к/с)`,
+        `Медленных кадров (>34 мс): ${st.slow}, рывков (>80 мс): ${st.jank}, худший кадр ${st.max.toFixed(0)} мс`,
+        `Перерисовок стола: ${st.renders}, средняя ${(st.rsum / (st.renders || 1)).toFixed(1)} мс, худшая ${st.rmax.toFixed(0)} мс`].join('\n');
+    },
+  };
+})();
+perfMon.start();
 
 function applyTheme() {
   const back = BACKS[save.back] || BACKS.violet, felt = FELTS[save.felt] || FELTS.green;
@@ -1878,6 +1920,12 @@ function profile() {
     el('div', { className: 'segrow' }, [['auto', 'Авто'], ['high', 'Максимум'], ['lite', 'Эконом']].map(([k, n]) =>
       button(n, () => { save.perf = k; persist(); applyPerf(); sfx.pop(); profile(); }, 'segb' + (save.perf === k ? ' on' : '')))),
     el('small', { className: 'segnote', textContent: save.perf === 'lite' ? 'Эффекты упрощены для слабых телефонов.' : save.perf === 'high' ? 'Все эффекты включены.' : document.body.classList.contains('lite') ? 'Авто: телефон показался медленным, эффекты упрощены.' : 'Авто: эффекты включены, при тормозах упростятся.' }),
+    button('Отчёт о плавности', () => { const txt = perfMon.report(); const ta = el('textarea', { className: 'field', readOnly: true, value: txt, style: 'width:100%;height:170px;font-size:11px;user-select:text' });
+      const ov = el('div', { className: 'overlay' }, el('div', { className: 'dialog' }, el('h2', { textContent: 'Отчёт о плавности' }),
+        el('p', { textContent: 'Сыграйте партию, затем откройте отчёт, скопируйте и пришлите мне.', style: 'font-size:12px;opacity:.8' }), ta,
+        button('Скопировать', () => { try { ta.select(); navigator.clipboard ? navigator.clipboard.writeText(txt) : document.execCommand('copy'); toast('Скопировано'); } catch { toast('Выделите текст и скопируйте вручную'); } }, 'btn green wide'),
+        button('Закрыть', () => ov.remove(), 'btn wide')));
+      app.append(ov); }, 'btn wide'),
     el('div', { className: 'title', textContent: 'Значки' }),
     el('div', { className: 'badges' }, badges.map(([ic, t, ok]) => el('div', { className: `bd ${ok ? 'got' : ''}` }, el('span', {}, I(ok ? ic : 'lock')), el('small', { textContent: t })))),
     el('div', { className: 'title', textContent: 'Ник' }),
@@ -2254,6 +2302,10 @@ function seat(m, p, g, i) {
 function render() {
   const g = state.game;
   if (!g) return lobby();
+  const t0 = performance.now(); try { return renderGame(); } finally { perfMon.render(performance.now() - t0); }
+}
+function renderGame() {
+  const g = state.game;
   if (state.gid !== hintGid) { hintGid = state.gid; hintsLeft = 3; hint = null; }
   const hv = hint && hint.until > Date.now() ? hint : null;
   setTimeout(() => { const b = document.querySelector('.hintbtn'); if (b) b.dataset.n = hintsLeft; }, 0);
